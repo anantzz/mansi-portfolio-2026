@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
+
+const work = (await getCollection('work', (p) => !p.data.hidden)).sort((a, b) => a.data.order - b.data.order);
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  jobTitle: SITE.role,
+  url: SITE.url,
+  sameAs: [SITE.instagram, SITE.behance, SITE.linkedin].filter(Boolean),
+};
+---
+<Base>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(person)} />
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">{SITE.role}</p>
+        <h1>Brands that feel intentional, modern and real.</h1>
+        <p class="lede">I'm Mansi, a brand identity and packaging designer in {SITE.location}. I turn messy, half-formed ideas into brands people want to look at, use and remember.</p>
+        <a class="btn" href="#work">See the work</a><a class="btn alt" href="#contact">Start a project</a>
+      </div>
+      <div class="polaroid">
+        <span class="tape"></span>
+        <img src="/img/me.webp" width="600" height="800" alt="Mansi Priya smiling, hands in her hair, in a green garden" fetchpriority="high" />
+        <div class="cap hand">hi, I'm Mansi</div>
+      </div>
+    </div>
+
+    <section id="work">
+      <h2>Selected work</h2>
+      <p class="sub">Logos, packaging, menus, stationery and social design. Open any project to see the full set.</p>
+      <div class="board">
+        {work.map((p) => (
+          <a class="card" href={`/work/${p.id}/`}>
+            <div class="thumb" style={`background:${p.data.bg};--fit:${p.data.fit};--pad:${p.data.fit === 'cover' ? 0 : '8%'};--r:${p.data.ratio}`}>
+              <img src={p.data.images[0]} alt="" loading="lazy" />
+            </div>
+            <h3>{p.data.title}</h3>
+            <p>{p.data.services}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="about">
+        <div>
+          <h2>Design first. Law school second. Cat mom always.</h2>
+          <p>I care about clean typography, thoughtful layout and design that actually communicates, not just looks pretty. I work in a minimal, modern style with a focus on clarity, emotion and purpose.</p>
+          <p>I'm balancing design with law school, which means I learn fast, experiment constantly and love working with founders, creatives and small businesses who care about good design.</p>
+        </div>
+        <div class="dir">
+          <span class="tape"></span>
+          <img src="/img/jerry.webp" width="506" height="900" alt="Jerry, a tabby and white cat, mid-nibble on a wrist" loading="lazy" />
+          <p class="hand">Jerry, Creative Director</p>
+          <small>Unofficial. Oversees all design work by sleeping on my laptop and demanding attention at critical moments. Known for chewing logo drafts.</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2>What I make</h2>
+      <p class="sub">Whether you're starting from scratch or refreshing what you have.</p>
+      <div class="notes">
+        <div class="sn">Brand strategy<small>Finding what the brand stands for before drawing anything.</small></div>
+        <div class="sn">Identity & branding<small>Logos, color, type and guidelines that work together.</small></div>
+        <div class="sn">Logo design<small>Wordmarks and badges built to last.</small></div>
+        <div class="sn">Packaging design<small>Cups, boxes and labels people want to pick up.</small></div>
+      </div>
+    </section>
+  </div>
+</Base>

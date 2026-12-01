@@ -1,0 +1,63 @@
+---
+import '../styles/global.css';
+import { SITE } from '../site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+const { title, description = SITE.description, image = '/img/me.webp' } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.role}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Caveat:wght@600&display=swap" rel="stylesheet" />
+  <slot name="head" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="nav">
+      <a href="/">{SITE.name}</a>
+      <nav aria-label="Main">
+        <a href="/#work">Work</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#contact">Contact</a>
+      </nav>
+    </header>
+  </div>
+  <main id="main"><slot /></main>
+  <div class="contact" id="contact">
+    <h2>Got a half-formed idea?</h2>
+    <p>{SITE.availability}</p>
+    <div class="ctas">
+      {SITE.email && <a class="btn" href={`mailto:${SITE.email}`}>Email me</a>}
+      <a class={SITE.email ? 'btn alt' : 'btn'} href={SITE.instagram} target="_blank" rel="noopener">Message on Instagram</a>
+      {SITE.resume && <a class="btn alt" href={SITE.resume} target="_blank" rel="noopener">Download résumé</a>}
+    </div>
+    <p class="elsewhere">
+      {SITE.email && <a href={`mailto:${SITE.email}`}>{SITE.email}</a>}
+      <a href={SITE.behance} target="_blank" rel="noopener">Behance</a>
+      {SITE.linkedin && <a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a>}
+      <a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a>
+    </p>
+  </div>
+  <footer>© {new Date().getFullYear()} {SITE.name}</footer>
+</body>
+</html>

@@ -1,0 +1,65 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const work = (await getCollection('work', (p) => !p.data.hidden)).sort((a, b) => a.data.order - b.data.order);
+  return work.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, prev: work[(i - 1 + work.length) % work.length], next: work[(i + 1) % work.length] },
+  }));
+}
+
+const { entry, prev, next } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const hasStory = (entry.body ?? '').trim().length > 0;
+const meta = [
+  ['Client', d.client],
+  ['Year', d.year],
+  ['Deliverables', d.deliverables?.join(', ')],
+  ['Tools', d.tools?.join(', ')],
+].filter(([, v]) => v);
+---
+<Base title={d.title} description={d.summary} image={d.images[0]}>
+  <article class="case">
+    <div class="wrap">
+      <a class="back" href="/#work">← All work</a>
+      <header class="case-head">
+        <p class="eyebrow">{d.services}</p>
+        <h1>{d.title}</h1>
+        <p class="lede">{d.summary}</p>
+        {meta.length > 0 && (
+          <dl class="meta">
+            {meta.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+          </dl>
+        )}
+      </header>
+    </div>
+
+    <div class="case-cover" style={`background:${d.bg}`}>
+      <img src={d.images[0]} alt={`${d.title}, ${d.services}`} />
+    </div>
+
+    {hasStory && (
+      <div class="wrap"><div class="prose"><Content /></div></div>
+    )}
+
+    {d.images.length > 1 && (
+      <div class="wrap">
+        <div class="gallery">
+          {d.images.slice(1).map((src) => (
+            <img src={src} alt={`${d.title} design`} loading="lazy" />
+          ))}
+        </div>
+      </div>
+    )}
+
+    <div class="wrap">
+      <nav class="pager" aria-label="More projects">
+        <a href={`/work/${prev.id}/`}><small>Previous</small>{prev.data.title}</a>
+        <a href={`/work/${next.id}/`} class="nx"><small>Next</small>{next.data.title}</a>
+      </nav>
+    </div>
+  </article>
+</Base>
