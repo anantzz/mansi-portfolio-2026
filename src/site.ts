@@ -7,7 +7,7 @@ export const SITE = {
   location: 'India',
   description:
     "Mansi Priya is a brand identity and packaging designer in India, making logos, packaging, menus, stationery and social design for founders and small businesses.",
-  email: '', // e.g. 'hello@mansipriya.com'
+  email: 'mansi.ephemeral@gmail.com',
   instagram: 'https://www.instagram.com/brandsxomansi/',
   behance: 'https://www.behance.net/mansipriya1',
   linkedin: 'https://www.linkedin.com/in/mansi-priya-89548a359/',
