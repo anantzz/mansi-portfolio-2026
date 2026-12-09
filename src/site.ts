@@ -11,6 +11,6 @@ export const SITE = {
   instagram: 'https://www.instagram.com/brandsxomansi/',
   behance: 'https://www.behance.net/mansipriya1',
   linkedin: 'https://www.linkedin.com/in/mansi-priya-89548a359/',
-  resume: '', // e.g. '/mansi-priya-resume.pdf' (put the PDF in /public)
+  resume: '/mansi-priya-resume.pdf',
   availability: 'Open to freelance branding, packaging work and collaborations.',
 };

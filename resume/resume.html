@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mansi Priya · Résumé</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+:root{--ink:#1b1650;--soft:#4b4778;--paper:#f1effa;--grid:#e1ddf2;--sun:#f2b632;--tom:#d9412b;--sel:#3b6cf6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:210mm;height:297mm}
+body{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:6mm 6mm;color:var(--ink);font:400 9.2pt/1.45 "Bricolage Grotesque",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow:hidden;position:relative}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"Space Mono",monospace}
+.hand{font-family:Caveat,cursive;font-weight:600}
+
+/* app toolbar */
+.bar{position:absolute;left:0;right:0;top:0;height:11mm;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:space-between;padding:0 8mm;font:700 7.5pt "Space Mono",monospace;letter-spacing:.06em}
+.bar .tools{display:flex;gap:4.5mm;align-items:center;opacity:.9}
+.bar .tools svg{width:3.6mm;height:3.6mm}
+.bar .tools .on{background:var(--sun);color:var(--ink);border-radius:1mm;padding:.6mm}
+.bar .dots{display:flex;gap:1.6mm}.bar .dots i{width:2.4mm;height:2.4mm;border-radius:50%;background:var(--tom);display:block}
+.bar .dots i:nth-child(2){background:var(--sun)}.bar .dots i:nth-child(3){background:#5fb48d}
+
+/* left artboard */
+.board{position:absolute;left:9mm;top:19mm;width:72mm;bottom:10mm;background:#fff;border:.5mm solid var(--ink);padding:5mm 5.5mm}
+.h{position:absolute;width:3mm;height:3mm;background:#fff;border:.45mm solid var(--ink)}
+.tl{left:-1.75mm;top:-1.75mm}.tr{right:-1.75mm;top:-1.75mm}.bl{left:-1.75mm;bottom:-1.75mm}.br{right:-1.75mm;bottom:-1.75mm}.tm{left:50%;margin-left:-1.5mm;top:-1.75mm}.bm{left:50%;margin-left:-1.5mm;bottom:-1.75mm}
+.blabel{position:absolute;top:-5.2mm;left:0;font:700 6.5pt "Space Mono",monospace;color:var(--soft);letter-spacing:.04em}
+.photo{position:relative;height:78mm;overflow:hidden;background:#e9e6f6}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.tag{position:absolute;left:31mm;top:95mm;background:var(--sun);border:.45mm solid var(--ink);padding:2.2mm 3.4mm;font:800 9.4pt/1.12 "Bricolage Grotesque",sans-serif;text-transform:uppercase;letter-spacing:.01em;z-index:3;width:47mm}
+.tag .h{width:2.4mm;height:2.4mm;border-width:.4mm}
+.tag .tl,.tag .tr{top:-1.4mm}.tag .bl,.tag .br{bottom:-1.4mm}.tag .tl,.tag .bl{left:-1.4mm}.tag .tr,.tag .br{right:-1.4mm}
+.name{margin-top:11mm;font:800 29pt/.88 "Bricolage Grotesque",sans-serif;letter-spacing:-.035em}
+.hi{font-size:15pt;color:var(--tom);margin:2mm 0 0;line-height:1}
+.rule{border:0;border-top:.55mm solid var(--ink);margin:4.2mm 0}
+.contact{list-style:none;display:grid;gap:1.9mm;font:400 7.6pt "Space Mono",monospace}
+.contact li{display:flex;gap:2.6mm;align-items:center}
+.contact svg{width:3.4mm;height:3.4mm;flex:none}
+.sec{font:800 10.5pt "Bricolage Grotesque",sans-serif;letter-spacing:.02em;text-transform:uppercase;margin-bottom:2.4mm;display:flex;align-items:center;gap:2mm}
+.sec small{font:400 6.5pt "Space Mono",monospace;color:var(--soft);text-transform:none;letter-spacing:0}
+.layers{list-style:none;border:.35mm solid var(--ink)}
+.layers li{display:flex;align-items:center;gap:2.2mm;padding:1.25mm 2.2mm;border-bottom:.25mm solid #dcd8ef;font-size:8.4pt}
+.layers li:last-child{border-bottom:0}
+.layers li.sel{background:var(--ink);color:#fff}
+.layers svg{width:3mm;height:3mm;flex:none;opacity:.75}
+.layers .k{margin-left:auto;font:400 6.4pt "Space Mono",monospace;opacity:.65}
+.chips{display:flex;flex-wrap:wrap;gap:1.5mm}
+.qr{position:absolute;left:5.5mm;right:5.5mm;bottom:5mm;display:flex;gap:3.5mm;align-items:center;border-top:.55mm solid var(--ink);padding-top:3.5mm}
+.qr img{width:19mm;height:19mm;border:.35mm solid var(--ink);padding:1mm;background:#fff}
+.qr span{font:400 7.2pt/1.35 "Space Mono",monospace}.qr b{display:block;font-size:15pt;color:var(--tom);line-height:1}
+.chips span{border:.3mm solid var(--ink);border-radius:10mm;padding:.5mm 2.4mm;font-size:7.8pt}
+
+/* pen path */
+.pen{position:absolute;left:66mm;top:27mm;width:22mm;height:68mm;z-index:2;overflow:visible}
+
+/* right column */
+.right{position:absolute;left:91mm;right:10mm;top:19mm;bottom:10mm}
+.profile{font-size:9.6pt;line-height:1.5}
+.profile b{background:linear-gradient(transparent 58%,rgba(242,182,50,.55) 58%)}
+.stats{display:flex;gap:3mm;margin-top:3.2mm}
+.stat{flex:1;background:#fff;border:.4mm solid var(--ink);padding:2mm 2.6mm;box-shadow:1.2mm 1.2mm 0 var(--ink)}
+.stat b{display:block;font:800 15pt/1 "Bricolage Grotesque",sans-serif}
+.stat span{font:400 6.6pt/1.3 "Space Mono",monospace;color:var(--soft);display:block;margin-top:.8mm}
+.role{display:flex;justify-content:space-between;align-items:baseline;margin-top:6mm}
+.role h3{font:800 11pt "Bricolage Grotesque",sans-serif}
+.role .when{font:700 7.4pt "Space Mono",monospace;background:var(--ink);color:#fff;padding:.5mm 2mm}
+.role-sub{font:400 7.6pt "Space Mono",monospace;color:var(--soft);margin:.6mm 0 3mm}
+.work{list-style:none;position:relative;padding-left:5.5mm}
+.work::before{content:"";position:absolute;left:1.3mm;top:2mm;bottom:5mm;border-left:.45mm solid var(--ink)}
+.work li{position:relative;display:grid;grid-template-columns:15mm 1fr;gap:3.2mm;margin-bottom:3mm;align-items:center}
+.work li::before{content:"";position:absolute;left:-5.6mm;top:50%;margin-top:-1.3mm;width:2.6mm;height:2.6mm;background:#fff;border:.45mm solid var(--ink)}
+.thumb{width:15mm;height:15mm;border:.35mm solid var(--ink);overflow:hidden;background:#fff}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.work h4{font:800 9.6pt/1.2 "Bricolage Grotesque",sans-serif;display:flex;justify-content:space-between;gap:2mm}
+.work h4 em{font:400 6.5pt "Space Mono",monospace;font-style:normal;color:var(--tom);white-space:nowrap;align-self:center}
+.work p{font-size:8.2pt;line-height:1.38;color:var(--soft);margin-top:.4mm}
+.also{font-size:8.2pt;margin:1mm 0 0;padding:2.2mm 3mm;border:.35mm dashed var(--ink);background:rgba(255,255,255,.7)}
+.also b{font-weight:800}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:5.5mm}
+.edu p{font-size:8.6pt}.edu .mono{font-size:6.8pt;color:var(--soft);margin-top:.6mm}
+.swatches{display:flex;gap:1.6mm;margin-top:1mm}
+.swatches i{width:8mm;height:8mm;border:.35mm solid var(--ink);display:block}
+.swatches+.mono{font-size:6.4pt;color:var(--soft);margin-top:1.2mm}
+.jerry{position:absolute;right:0;bottom:0;transform:rotate(-3deg);background:#fff;padding:2.2mm 3mm;box-shadow:0 2mm 4mm rgba(27,22,80,.18);font-size:12pt;line-height:1.05;max-width:52mm;text-align:center}
+.jerry::before{content:"";position:absolute;top:-2.2mm;left:50%;margin-left:-8mm;width:16mm;height:4.5mm;background:rgba(242,182,50,.75);transform:rotate(3deg)}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="dots"><i></i><i></i><i></i></div>
+  <span>mansi-priya_resume.fig</span>
+  <div class="tools">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l14 8-6 1.5L10 19z"/></svg>
+    <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><circle cx="11" cy="11" r="2"/></svg></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 5h14M12 5v15"/></svg>
+    <span>100%</span>
+  </div>
+</div>
+
+<!-- LEFT ARTBOARD -->
+<section class="board">
+  <span class="blabel">Frame 01 · about-me</span>
+  <span class="h tl"></span><span class="h tm"></span><span class="h tr"></span><span class="h bl"></span><span class="h bm"></span><span class="h br"></span>
+  <div class="photo"><img src="../public/img/me.webp" alt="Mansi Priya"></div>
+  <h1 class="name">MANSI<br>PRIYA</h1>
+  <p class="hand hi">hi, I make brands ✦</p>
+  <hr class="rule">
+  <ul class="contact">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg><a href="mailto:mansi.ephemeral@gmail.com">mansi.ephemeral@gmail.com</a></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><a href="https://mansi-priya.vercel.app">mansi-priya.vercel.app</a></li>
+    <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 4h7.5c3 0 5 1.4 5 4 0 1.6-.9 2.7-2.2 3.2 1.8.4 3 1.8 3 3.8 0 2.9-2.2 4.5-5.4 4.5H3zm3.2 2.6v3.6h3.7c1.2 0 1.9-.7 1.9-1.8s-.7-1.8-1.9-1.8zm0 6.1v4.2h4c1.4 0 2.2-.8 2.2-2.1s-.8-2.1-2.2-2.1zM16 5h5.5v1.5H16z"/></svg><a href="https://www.behance.net/mansipriya1">behance.net/mansipriya1</a></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><a href="https://www.instagram.com/brandsxomansi/">@brandsxomansi</a></li>
+    <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3a2 2 0 110 4 2 2 0 010-4zM2.3 9h3.4v12H2.3zM9 9h3.2v1.7c.5-.9 1.7-2 3.6-2 3.7 0 4.4 2.4 4.4 5.6V21h-3.4v-5.8c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V21H9z"/></svg><a href="https://www.linkedin.com/in/mansi-priya-89548a359/">linkedin.com/in/mansi-priya</a></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>India · open to remote</li>
+  </ul>
+  <hr class="rule">
+  <h2 class="sec">Skills <small>/ layers</small></h2>
+  <ul class="layers">
+    <li class="sel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Brand identity &amp; logo design<span class="k">01</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Packaging design<span class="k">02</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Brand guidelines &amp; systems<span class="k">03</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Menus, stationery &amp; print<span class="k">04</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Social media design<span class="k">05</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Typography &amp; layout<span class="k">06</span></li>
+  </ul>
+  <h2 class="sec" style="margin-top:4mm">Tools</h2>
+  <div class="chips"><span>Illustrator</span><span>Photoshop</span><span>Figma</span></div>
+  <a class="qr" href="https://mansi-priya.vercel.app"><img src="qr.svg" alt="QR code to mansi-priya.vercel.app"><span><b class="hand">scan me</b>for the full<br>portfolio &amp;<br>case studies →</span></a>
+</section>
+
+<div class="tag">
+  <span class="h tl"></span><span class="h tr"></span><span class="h bl"></span><span class="h br"></span>
+  Brand identity &amp; packaging designer
+</div>
+
+<svg class="pen" viewBox="0 0 30 66" fill="none" stroke="#1b1650" stroke-width=".45">
+  <path d="M18 8 C 8 18, 22 28, 12 36 C 4 42, 6 56, 8 68"/>
+  <line x1="12" y1="36" x2="5" y2="29" stroke-width=".3"/><line x1="12" y1="36" x2="19" y2="43" stroke-width=".3"/>
+  <circle cx="5" cy="29" r=".9" fill="#1b1650"/><circle cx="19" cy="43" r=".9" fill="#1b1650"/>
+  <rect x="10.6" y="34.6" width="2.8" height="2.8" fill="#fff"/>
+  <rect x="16.6" y="6.6" width="2.8" height="2.8" fill="#fff"/>
+  <g transform="translate(18 7) rotate(40)" fill="#1b1650" stroke="none">
+    <path d="M0 0 L-2.2 -5.5 L0 -8 L2.2 -5.5 Z"/><rect x="-2.2" y="-12" width="4.4" height="3.4" rx=".6"/>
+  </g>
+</svg>
+
+<!-- RIGHT COLUMN -->
+<section class="right">
+  <h2 class="sec">My profile</h2>
+  <p class="profile">Brand identity and packaging designer who turns <b>messy, half-formed ideas into brands people want to look at, use and remember.</b> I work in a minimal, modern style with a focus on clarity, emotion and purpose, taking projects from first concept to the finished system: logos, menus, packaging, stationery, social posts and brand guidelines.</p>
+  <div class="stats">
+    <div class="stat"><b>11</b><span>brand identity projects</span></div>
+    <div class="stat"><b>5</b><span>food &amp; café brands</span></div>
+    <div class="stat"><b>1</b><span>full brand guideline book</span></div>
+  </div>
+
+  <div class="role"><h3>Freelance Brand &amp; Packaging Designer</h3><span class="when">2025 – NOW</span></div>
+  <p class="role-sub">Self-employed · remote · clients across India</p>
+  <ul class="work">
+    <li><div class="thumb" style="background:#e36a38"><img src="../public/img/inf0.webp" alt=""></div>
+      <div><h4>Influmojo <em>identity · guidelines</em></h4><p>Identity for an influencer-marketing platform: the “im” monogram, wordmark, colour system and a full brand guideline document covering logo usage, clear space, type and colour.</p></div></li>
+    <li><div class="thumb"><img src="../public/img/tsh0.webp" alt="" style="object-position:26% 50%;transform:scale(2.9)"></div>
+      <div><h4>The South House <em>identity · menu · print</em></h4><p>Deep-maroon identity for a South Indian eatery in Hyderabad, with an interlocked TH monogram carried through to the menu and visiting cards.</p></div></li>
+    <li><div class="thumb"><img src="../public/img/ss0.webp" alt="" style="object-position:0% 50%;transform:scale(2.1) translate(12%,4%)"></div>
+      <div><h4>Style Space Design Studio <em>identity · stationery</em></h4><p>Monogram identity for an interior design studio in Hyderabad, with matching letterhead and business cards.</p></div></li>
+    <li><div class="thumb"><img src="../public/img/maison.webp" alt=""></div>
+      <div><h4>Maison Bien <em>logo</em></h4><p>Navy wordmark for a cake studio, with a line-drawn cake-stand mark and a single leaf.</p></div></li>
+    <li><div class="thumb"><img src="../public/img/dfirst.webp" alt=""></div>
+      <div><h4>D’ First Cafe <em>badge logo</em></h4><p>Forest-green badge for a neighbourhood café, built around a textured takeaway cup with a coffee bean.</p></div></li>
+  </ul>
+  <p class="also"><b>Also designed for:</b> Procaf (logo &amp; cup packaging) · UNYT / Universal Impex (identity &amp; social) · Bondverse (logo &amp; campaign posts) · Abhi Tiffins · Griha · Anantha</p>
+
+  <div class="two">
+    <div class="edu">
+      <h2 class="sec">Education</h2>
+      <p><b>Law degree</b>, in progress</p>
+      <p class="mono">studying law alongside design work</p>
+    </div>
+    <div>
+      <h2 class="sec">Palette I'm into</h2>
+      <div class="swatches"><i style="background:#1b1650"></i><i style="background:#f2b632"></i><i style="background:#d9412b"></i><i style="background:#5e1a2e"></i><i style="background:#1f5c4a"></i></div>
+      <p class="mono">#1B1650 #F2B632 #D9412B</p>
+    </div>
+  </div>
+
+  <div class="jerry hand">Approved by Jerry,<br>Creative Director (the cat)</div>
+</section>
+</body>
+</html>
