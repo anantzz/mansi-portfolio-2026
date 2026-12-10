@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mansi Priya — Résumé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --navy: #1e2a78;
+    --navy-d: #121a52;
+    --ink: #111216;
+    --paper: #eeeef0;
+    --muted: #3c3f4a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 210mm; height: 297mm; }
+  body {
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    font-family: "Nunito", sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    overflow: hidden;
+    position: relative;
+    font-size: 8.8pt;
+    line-height: 1.4;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* paper texture */
+  .paper {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(circle at 18% 12%, rgba(255,255,255,.85), transparent 45%),
+      radial-gradient(circle at 85% 90%, rgba(255,255,255,.6), transparent 40%),
+      linear-gradient(180deg, #f1f1f3, #e7e7ea);
+  }
+  .paper::after {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(30,42,120,.07) 1px, transparent 1.2px);
+    background-size: 9px 9px;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 55%, transparent 100%);
+  }
+
+  .page { position: relative; z-index: 1; width: 210mm; height: 297mm; padding: 34px 34px 30px 36px; display: grid; grid-template-columns: 318px 1fr; column-gap: 30px; }
+
+  /* ---------- LEFT ---------- */
+  .left { position: relative; }
+
+  .name { position: relative; font-family: "Montserrat", sans-serif; font-weight: 900; line-height: .86; letter-spacing: -1.5px; }
+  .name .first { font-size: 52px; font-weight: 800; letter-spacing: -1px; display: block; margin-left: 3px; }
+  .name .last { display: flex; align-items: flex-end; margin-top: 2px; }
+  .name .P { position: relative; font-size: 142px; color: var(--navy); line-height: .78; margin-right: 1px;
+    text-shadow: 3px 3px 0 var(--ink); }
+  .name .riya { font-size: 90px; line-height: .8; letter-spacing: -3px; padding-bottom: 2px; }
+  .sel { position: absolute; border: 1.4px solid var(--navy); pointer-events: none; }
+  .sel i { position: absolute; width: 8px; height: 8px; background: var(--navy); }
+  .sel i:nth-child(1) { left: -4.5px; top: -4.5px; }
+  .sel i:nth-child(2) { right: -4.5px; top: -4.5px; }
+  .sel i:nth-child(3) { left: -4.5px; bottom: -4.5px; }
+  .sel i:nth-child(4) { right: -4.5px; bottom: -4.5px; }
+  .sel.box i { background: #fff; border: 1.4px solid var(--navy); width: 9px; height: 9px; }
+  .sel.box i:nth-child(5) { left: calc(50% - 4.5px); top: -5px; }
+  .sel.box i:nth-child(6) { left: calc(50% - 4.5px); bottom: -5px; }
+  .sel.box i:nth-child(7) { left: -5px; top: calc(50% - 4.5px); }
+  .sel.box i:nth-child(8) { right: -5px; top: calc(50% - 4.5px); }
+  .selP { left: -6px; top: 4px; width: 102px; height: 115px; }
+  .cursor { position: absolute; width: 42px; height: 42px; overflow: visible; }
+  .cursorP { left: 90px; top: -6px; transform: rotate(-6deg); }
+
+  .role { margin-top: 16px; display: inline-flex; align-items: center; gap: 7px;
+    font-family: "Nunito"; font-weight: 900; font-size: 10.5pt; color: var(--navy); letter-spacing: .1px; }
+  .role::before { content: ""; width: 18px; height: 3px; border-radius: 3px; background: var(--navy); }
+
+  .about { margin-top: 10px; font-size: 8.5pt; line-height: 1.45; color: var(--muted); }
+  .about b { color: var(--ink); font-weight: 800; }
+
+  /* sticker selection cluster */
+  .cluster { position: relative; margin-top: 34px; height: 270px; }
+  .cluster .sel.box { left: 2px; top: 6px; right: 8px; bottom: 4px; border: 1.4px dashed var(--navy); }
+  .cursorS { right: -14px; top: -14px; width: 46px; height: 46px; transform: rotate(4deg); z-index: 5; }
+  .stk {
+    position: absolute; white-space: nowrap;
+    padding: 6px 15px 7px; border-radius: 999px;
+    font-family: "Nunito"; font-weight: 900; font-size: 14.5px; letter-spacing: .2px; color: #fff;
+    border: 1.6px solid var(--ink);
+    box-shadow: inset 0 -3px 0 rgba(0,0,0,.25), inset 0 2px 0 rgba(255,255,255,.35), 2px 3px 0 var(--ink);
+    text-shadow: 0 1px 0 rgba(0,0,0,.35);
+    overflow: hidden;
+  }
+  .stk::before { content: ""; position: absolute; left: 8px; right: 8px; top: 2px; height: 42%; border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0)); }
+  .stk span { position: relative; }
+  .stk.navy   { background: linear-gradient(180deg, #3446b8 0%, #1e2a78 55%, #121a52 100%); }
+  .stk.fire   { background: linear-gradient(90deg, #ffb238 0%, #ff6a1f 45%, #e3242b 100%); }
+  .stk.violet { background: linear-gradient(180deg, #8f7bff 0%, #5a3fd9 50%, #2c2a9e 100%); }
+  .stk.berry  { background: linear-gradient(90deg, #ff6fb5 0%, #b23cf0 60%, #6a2bd9 100%); }
+  .stk.sky    { background: linear-gradient(180deg, #8fd3ff 0%, #2f7ef0 55%, #1e3aa8 100%); }
+  .stk.white  { background: linear-gradient(180deg, #ffffff 0%, #e8eaf6 100%); color: var(--navy); border-color: var(--navy);
+    text-shadow: 0 1px 0 #fff; box-shadow: inset 0 -3px 0 rgba(30,42,120,.15), 2px 3px 0 var(--navy); }
+  .stk.big { font-size: 19px; padding: 6px 18px 8px; letter-spacing: .6px; }
+
+  /* portrait + 3D ring */
+  .portrait { position: absolute; left: -22px; bottom: -40px; width: 360px; height: 400px; transform: scale(1.01); transform-origin: 50% 100%; }
+  .ring { position: absolute; inset: 0; width: 360px; height: 400px; overflow: visible; }
+  .ring.back { z-index: 1; }
+  .ring.front { z-index: 3; }
+  .photo { position: absolute; z-index: 2; left: 50px; top: 42px; width: 260px; height: 260px; border-radius: 50%;
+    overflow: hidden; border: 3px solid var(--ink); background: #ccc;
+    box-shadow: 0 0 0 6px #fff, 0 0 0 8px var(--navy), 9px 11px 0 8px rgba(30,42,120,.16); }
+  .photo img { position: absolute; width: 420px; left: -70px; top: -108px; filter: grayscale(1) contrast(1.15) brightness(1.05); }
+  .halo { position: absolute; z-index: 0; left: 26px; top: 18px; width: 308px; height: 308px; border-radius: 50%;
+    border: 1.4px dashed rgba(30,42,120,.45); }
+  .halo i { position: absolute; width: 8px; height: 8px; background: #fff; border: 1.4px solid var(--navy); }
+
+  /* ---------- RIGHT ---------- */
+  .right { display: flex; flex-direction: column; justify-content: space-between; padding-top: 2px; }
+  h2 { font-family: "Nunito"; font-weight: 900; font-size: 21px; line-height: 1; color: var(--navy); letter-spacing: -.2px;
+    display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  h2::after { content: ""; flex: 1; height: 1.4px; background: linear-gradient(90deg, rgba(30,42,120,.5), rgba(30,42,120,0)); margin-top: 3px; }
+  
+
+  .pill { display: inline-block; font-family: "Nunito"; font-weight: 800; font-size: 8pt; color: var(--navy);
+    border: 1.5px solid var(--navy); border-radius: 999px; padding: 1px 10px 1.5px; background: #fff; line-height: 1.35;
+    box-shadow: 1.5px 1.5px 0 var(--navy); }
+  .job + .job { margin-top: 10px; }
+  .job .head { margin-top: 5px; font-size: 10.5pt; line-height: 1.2; }
+  .job .head b { font-weight: 900; }
+  .job .head .bar { color: var(--navy); margin: 0 5px; font-weight: 600; }
+  .job .head .r { font-weight: 600; color: var(--muted); }
+  ul.plus { list-style: none; margin-top: 4px; }
+  ul.plus li { position: relative; padding-left: 14px; color: var(--muted); }
+  ul.plus li + li { margin-top: 1.5px; }
+  ul.plus li::before { content: "+"; position: absolute; left: 1px; top: -1px; font-weight: 900; color: var(--navy); font-size: 10.5pt; }
+
+  .proj { display: grid; grid-template-columns: 32px 1fr; column-gap: 10px; align-items: start; }
+  .proj + .proj { margin-top: 7px; }
+  .proj img { width: 32px; height: 32px; border-radius: 9px; border: 1.4px solid var(--ink); box-shadow: 1.5px 2px 0 var(--navy); display: block; margin-top: 1px; }
+  .proj .t { font-weight: 900; font-size: 9.2pt; line-height: 1.2; }
+  .proj .t .k { font-weight: 700; color: var(--navy); }
+  .proj .t .loc { font-weight: 700; color: var(--muted); font-size: 7.8pt; letter-spacing: .3px; text-transform: uppercase; }
+  .proj .d { color: var(--muted); font-size: 8.2pt; line-height: 1.36; margin-top: 1px; }
+
+  .skills { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 26px; row-gap: 1.5px; }
+  .skills li { list-style: none; position: relative; padding-left: 14px; color: var(--ink); font-weight: 700; }
+  .skills li::before { content: "+"; position: absolute; left: 1px; top: -1px; font-weight: 900; color: var(--navy); font-size: 10.5pt; }
+
+  .edu { display: flex; align-items: center; gap: 10px; }
+  .edu .t { font-weight: 900; font-size: 10pt; }
+  .edu .d { color: var(--muted); }
+  .edu .pill { margin-left: auto; flex: none; }
+
+  .contact-wrap { display: grid; grid-template-columns: 1fr 84px; column-gap: 14px; align-items: center; }
+  .contact { display: grid; grid-template-columns: 1fr; row-gap: 5px; }
+  .c { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 8.4pt; line-height: 1.15; min-width: 0; }
+  .c.wide { grid-column: 1 / -1; }
+  .c .ic { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle at 35% 30%, #4256c8, var(--navy) 55%, var(--navy-d)); color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 1px 1.5px 0 var(--ink); }
+  .c .ic svg { width: 12px; height: 12px; }
+  .c small { display: block; font-size: 6.8pt; font-weight: 800; color: var(--navy); letter-spacing: .5px; text-transform: uppercase; }
+  .qr { display: block; text-align: center; }
+  .qr img { width: 84px; height: 84px; display: block; border-radius: 6px; border: 1.4px solid var(--navy); padding: 3px; background: #fff; box-shadow: 1.5px 2px 0 var(--navy); }
+  .qr span { display: block; margin-top: 4px; font-size: 6.6pt; font-weight: 900; color: var(--navy); letter-spacing: .4px; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div class="paper"></div>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="arrow" viewBox="0 0 40 40">
+      <path d="M6 3 L34 17 L21 20.5 L15 33 Z" transform="translate(2.5 3)" fill="#121a52" opacity=".35"/>
+      <path d="M6 3 L34 17 L21 20.5 L15 33 Z" fill="#2b3ccf" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M6 3 L34 17 L21 20.5 L15 33 Z" fill="url(#arrowG)" stroke="#121a52" stroke-width="1" stroke-linejoin="round"/>
+    </symbol>
+    <linearGradient id="arrowG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5a6cff"/><stop offset=".55" stop-color="#2533b0"/><stop offset="1" stop-color="#121a52"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<main class="page">
+  <!-- LEFT -->
+  <div class="left">
+    <h1 class="name">
+      <span class="first">Mansi</span>
+      <span class="last">
+        <span class="P">P<span class="sel selP"><i></i><i></i><i></i><i></i></span>
+          <svg class="cursor cursorP"><use href="#arrow"/></svg>
+        </span><span class="riya">riya</span>
+      </span>
+    </h1>
+
+    <div class="role">Brand Identity &amp; Packaging Designer</div>
+
+    <p class="about">Brand identity and packaging designer who turns messy, half-formed ideas into brands people want to <b>look at, use and remember</b>. I work in a minimal, modern style with a focus on clarity, emotion and purpose, taking projects from first concept to the finished system: logos, menus, packaging, stationery, social posts and brand guidelines.</p>
+
+    <div class="cluster">
+      <div class="sel box"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <svg class="cursor cursorS"><use href="#arrow"/></svg>
+
+      <div class="stk navy big"  style="left:18px; top:26px; transform:rotate(-4deg)"><span>BRAND IDENTITY</span></div>
+      <div class="stk fire"      style="left:128px; top:82px; transform:rotate(3deg)"><span>Adobe Illustrator</span></div>
+      <div class="stk sky"       style="left:14px; top:92px; transform:rotate(-3deg)"><span>Photoshop</span></div>
+      <div class="stk white big" style="left:34px; top:142px; transform:rotate(2.5deg)"><span>PACKAGING</span></div>
+      <div class="stk berry"     style="left:214px; top:144px; transform:rotate(-6deg)"><span>Canva</span></div>
+      <div class="stk violet"    style="left:16px; top:200px; transform:rotate(-3deg)"><span>After Effects</span></div>
+      <div class="stk white"     style="left:166px; top:198px; transform:rotate(4deg)"><span>InDesign</span></div>
+    </div>
+
+    <div class="portrait">
+      <div class="halo"></div>
+      <svg class="ring back" viewBox="0 0 360 400">
+        <defs>
+          <linearGradient id="ringBack" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0d1440"/><stop offset="1" stop-color="#1a246a"/>
+          </linearGradient>
+          <path id="arcTop" d="M 10 262 A 170 50 0 0 1 350 262"/>
+        </defs>
+        <g transform="rotate(-10 180 262)">
+          <use href="#arcTop" fill="none" stroke="#111216" stroke-width="31"/>
+          <use href="#arcTop" fill="none" stroke="url(#ringBack)" stroke-width="27"/>
+          <text font-family="Montserrat" font-weight="900" font-size="14.5" fill="#c3caf3" dominant-baseline="central">
+            <textPath href="#arcTop" startOffset="50%" text-anchor="middle" textLength="346" lengthAdjust="spacing">BRAND DESIGNER ✦ BRAND DESIGNER</textPath>
+          </text>
+        </g>
+      </svg>
+
+      <a class="photo" href="https://mansi-priya.vercel.app"><img src="../../../public/img/me.webp" alt="Mansi Priya"></a>
+
+      <svg class="ring front" viewBox="0 0 360 400">
+        <defs>
+          <linearGradient id="ringFront" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4a5ee0"/><stop offset=".45" stop-color="#1e2a78"/><stop offset="1" stop-color="#121a52"/>
+          </linearGradient>
+          <path id="arcBot" d="M 10 262 A 170 50 0 0 0 350 262"/>
+        </defs>
+        <g transform="rotate(-10 180 262)">
+          <use href="#arcBot" fill="none" stroke="#111216" stroke-width="33"/>
+          <use href="#arcBot" fill="none" stroke="url(#ringFront)" stroke-width="29"/>
+          <text font-family="Montserrat" font-weight="900" font-size="15.5" fill="#fff" dominant-baseline="central">
+            <textPath href="#arcBot" startOffset="50%" text-anchor="middle" textLength="350" lengthAdjust="spacing">BRAND DESIGNER ✦ BRAND DESIGNER</textPath>
+          </text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+    <section>
+      <h2>Experience</h2>
+      <div class="job">
+        <span class="pill">Dec 2025 – Present</span>
+        <div class="head"><b>Ritu Matthew Agency</b><span class="bar">|</span><span class="r">Graphic &amp; Brand Designer</span></div>
+        <ul class="plus">
+          <li>Designed social media creatives and promotional campaigns for a range of brands</li>
+          <li>Worked on logo design, packaging and brand identity projects</li>
+          <li>Developed visual assets across digital and print platforms</li>
+        </ul>
+      </div>
+      <div class="job">
+        <span class="pill">Jan 2026 – Oct 2026</span>
+        <div class="head"><b>BondVerse</b><span class="bar">|</span><span class="r">Brand Designer</span></div>
+        <ul class="plus">
+          <li>Worked across branding, print and marketing design for clients in multiple industries</li>
+          <li>Created logos, brand identities and packaging for healthcare, hospitality and interior design clients</li>
+          <li>Produced print collaterals: banners, signage, visiting cards and restaurant menus</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="proj"><img src="../../../public/img/tsh-mark.webp" alt="">
+        <div><div class="t">South House <span class="k">| Restaurant Branding</span> <span class="loc">· Hyderabad</span></div>
+        <div class="d">Visual identity for a South Indian restaurant: logo and brand collaterals such as packaging design, menus and visiting cards.</div></div></div>
+      <div class="proj"><img src="../../../public/img/ss-mark.webp" alt="">
+        <div><div class="t">Style Space Design Studio <span class="k">| Brand Identity</span> <span class="loc">· Hyderabad</span></div>
+        <div class="d">Comprehensive brand identity for an interior design studio, covering logo design, visual language and supporting brand collaterals.</div></div></div>
+      <div class="proj"><img src="../../../public/img/maison.webp" alt="">
+        <div><div class="t">Maison Bien <span class="k">| Logo Design</span> <span class="loc">· Hyderabad</span></div>
+        <div class="d">Logo for a Hyderabad-based bakery and cake studio, creating a visual identity that reflects its brand personality.</div></div></div>
+      <div class="proj"><img src="../../../public/img/inf0.webp" alt="">
+        <div><div class="t">Influmojo <span class="k">| Brand Identity</span></div>
+        <div class="d">Logo and brand identity for an influencer marketing platform, establishing its visual direction and supporting brand assets.</div></div></div>
+      <div class="proj"><img src="../../../public/img/edition-living.webp" alt="">
+        <div><div class="t">Edition Living <span class="k">| Brand Presentation &amp; Visual Design</span> <span class="loc">· Dubai</span></div>
+        <div class="d">Brand presentation layouts and visual assets for a Dubai-based interior design studio, weaving project imagery, typography and brand elements into a cohesive visual narrative.</div></div></div>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <ul class="skills">
+        <li>Brand Identity Design</li>
+        <li>Logo &amp; Packaging Design</li>
+        <li>Print &amp; Editorial Design</li>
+        <li>Digital &amp; Social Media Design</li>
+        <li>Typography &amp; Layout</li>
+        <li>Creative Concept Development</li>
+        <li>Visual Communication</li>
+        <li>Art Direction</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="edu">
+        <div><div class="t">Law Degree</div><div class="d">Studying law alongside design work</div></div>
+        <span class="pill">In progress</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <div class="contact-wrap">
+        <div class="contact">
+          <a class="c wide" href="mailto:mansi.ephemeral@gmail.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg></span><span>mansi.ephemeral@gmail.com</span></a>
+          <a class="c wide" href="https://mansi-priya.vercel.app"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg></span><span>mansi-priya.vercel.app</span></a>
+          <a class="c" href="https://www.behance.net/mansipriya1"><span class="ic"><svg viewBox="0 0 24 24"><text x="12" y="16.5" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="12" fill="currentColor">Bē</text></svg></span><span>behance.net/mansipriya1</span></a>
+          <a class="c" href="https://www.instagram.com/brandsxomansi/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg></span><span>@brandsxomansi</span></a>
+          <a class="c" href="https://www.linkedin.com/in/mansi-priya-89548a359/"><span class="ic"><svg viewBox="0 0 24 24"><text x="12" y="17" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="13" fill="currentColor">in</text></svg></span><span>linkedin.com/in/mansi-priya</span></a>
+          <div class="c"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.2"/></svg></span><span>India · open to remote</span></div>
+        </div>
+        <a class="qr" href="https://mansi-priya.vercel.app"><img src="../../qr.svg" alt="Portfolio QR"><span>Portfolio</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

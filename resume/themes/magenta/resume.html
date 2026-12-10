@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mansi Priya — Résumé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --cream: #fdf8ef;
+    --mag: #9b1f63;
+    --mag-d: #8e1a5b;
+    --split: 175mm;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html { width: 210mm; height: 297mm; overflow: hidden; background: #9b1f63; }
+  @media print { html, body { height: 296.6mm; } }
+  body {
+    width: 210mm; height: 297mm; overflow: hidden; position: relative;
+    background: var(--cream); color: var(--mag);
+    font-family: "Archivo", sans-serif; font-size: 8.4pt; line-height: 1.36; font-stretch: 94%;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- magenta block ---------- */
+  .block {
+    position: absolute; left: 0; right: 0; top: var(--split); bottom: 0;
+    background: var(--mag);
+  }
+
+  /* ---------- headings ---------- */
+  h2 {
+    font-weight: 800; font-stretch: 72%; font-size: 17pt; line-height: 1;
+    text-transform: uppercase; letter-spacing: -0.01em; margin-bottom: 3.6mm;
+  }
+
+  /* ---------- upper area ---------- */
+  .upper {
+    position: absolute; left: 14mm; right: 14mm; top: 11.5mm;
+    display: grid; grid-template-columns: 76mm 1fr; column-gap: 12mm;
+  }
+  .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8mm 2mm; }
+  .chip {
+    border: 0.25mm solid var(--mag); border-radius: 10mm;
+    font-size: 6.9pt; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
+    text-align: center; padding: 1.1mm 1mm; white-space: nowrap; font-stretch: 100%;
+  }
+  .subrow { display: grid; grid-template-columns: 37mm 1fr; column-gap: 5mm; margin-top: 5.5mm; }
+  .tools { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0.8mm 3.6mm; font-size: 8.6pt; font-weight: 500; }
+  .tools span { white-space: nowrap; }
+  .tools span::before { content: ""; display: inline-block; width: 1.2mm; height: 1.2mm; border-radius: 50%; background: var(--mag); margin-right: 1.6mm; vertical-align: 0.35mm; }
+  .caps { text-transform: uppercase; font-weight: 600; font-size: 9.6pt; letter-spacing: 0.01em; }
+  .role { font-style: italic; font-size: 8.8pt; margin-top: 0.4mm; }
+  .job + .job { margin-top: 4mm; }
+  .job p { margin-top: 1.3mm; color: #5b2a45; }
+
+  /* ---------- projects ---------- */
+  .projects { position: absolute; left: 14mm; right: 14mm; top: 86mm; }
+  .projects h2 { display: flex; align-items: baseline; gap: 4mm; }
+  .projects h2 small { font-size: 8pt; font-stretch: 100%; font-weight: 500; letter-spacing: .08em; opacity: .75; }
+  .proj-grid { display: grid; grid-template-columns: repeat(5, 1fr); column-gap: 5mm; }
+  .proj { }
+  .proj-head img { margin-bottom: 2mm; }
+  .proj img {
+    width: 10mm; height: 10mm; border-radius: 2mm; display: block; object-fit: cover;
+    box-shadow: 0 0 0 0.25mm rgba(155,31,99,.35);
+  }
+  .proj .pn { font-weight: 800; font-stretch: 78%; font-size: 10.5pt; text-transform: uppercase; line-height: 1.05; }
+  .proj .pt { font-style: italic; font-size: 8pt; margin-top: .5mm; line-height: 1.2; }
+  .proj p { font-size: 8pt; line-height: 1.32; margin-top: 1.4mm; color: #5b2a45; }
+
+  /* ---------- name ---------- */
+  .name {
+    position: absolute; left: 11.5mm; font-weight: 900; font-stretch: 100%;
+    font-size: 104pt; line-height: 0.78; letter-spacing: -0.055em;
+  }
+  .name.first { color: var(--mag); bottom: calc(297mm - var(--split) - 0.2mm); }
+  .name.last  { color: #fff; top: calc(var(--split) + 4.2mm); }
+  .title {
+    position: absolute; left: 14mm; top: calc(var(--split) + 41mm); color: #fff;
+    font-weight: 600; font-size: 9.4pt; letter-spacing: 0.22em; text-transform: uppercase;
+  }
+  .title::before { content: ""; display: inline-block; width: 9mm; height: 0.35mm; background: #fff; vertical-align: middle; margin-right: 3mm; }
+
+  /* ---------- lower columns ---------- */
+  .lower {
+    position: absolute; left: 14mm; width: 128mm; top: calc(var(--split) + 49mm); bottom: 8.5mm;
+    color: #fff; display: grid; grid-template-columns: 62mm 1fr; column-gap: 0;
+  }
+  .lower h2 { font-size: 16pt; margin-bottom: 3mm; }
+  .about { display: flex; flex-direction: column; padding-right: 6mm; border-right: 0.3mm solid rgba(255,255,255,.7); }
+  .about p { font-size: 8.6pt; line-height: 1.45; }
+  .contacts { padding-left: 6mm; }
+  .contacts dl { display: grid; grid-template-columns: 1fr; row-gap: 1.9mm; }
+  .contacts dt { font-size: 6.6pt; letter-spacing: .14em; text-transform: uppercase; opacity: .72; line-height: 1.1; }
+  .contacts dd { font-size: 8.6pt; font-weight: 600; line-height: 1.2; }
+  .qr { margin-top: auto; display: flex; align-items: center; gap: 3mm; }
+  .qr img { width: 12.5mm; height: 12.5mm; display: block; border-radius: 1.2mm; background: var(--cream); padding: 0.9mm; }
+  .qr span { font-size: 6.6pt; letter-spacing: .14em; text-transform: uppercase; line-height: 1.45; opacity: .85; }
+
+  /* ---------- portrait ---------- */
+  .photo {
+    position: absolute; right: 12mm; top: 136mm; width: 56mm; height: 161mm;
+    border-radius: 28mm 28mm 0 0; overflow: hidden;
+    border: 1.6mm solid var(--cream); border-bottom: 0;
+    box-shadow: 0 0 0 0.3mm var(--mag);
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
+  .ring {
+    position: absolute; right: 8.6mm; top: 132.6mm; width: 62.8mm; height: 164.4mm;
+    border: 0.3mm solid var(--mag); border-radius: 31.4mm 31.4mm 0 0; border-bottom: 0;
+  }
+  .ring::after { /* white continuation of the ring over the magenta */
+    content: ""; position: absolute; left: -0.3mm; right: -0.3mm; top: calc(var(--split) - 132.6mm); bottom: 0;
+    border: 0.3mm solid rgba(255,255,255,.75); border-top: 0; border-bottom: 0;
+  }
+</style>
+</head>
+<body>
+  <div class="block"></div>
+
+  <section class="upper">
+    <div>
+      <h2>Skills</h2>
+      <div class="chips">
+        <span class="chip">Brand Identity Design</span>
+        <span class="chip">Logo &amp; Packaging</span>
+        <span class="chip">Print &amp; Editorial</span>
+        <span class="chip">Digital &amp; Social Media</span>
+        <span class="chip">Typography &amp; Layout</span>
+        <span class="chip">Creative Concepts</span>
+        <span class="chip">Visual Communication</span>
+        <span class="chip">Art Direction</span>
+      </div>
+      <div class="subrow">
+        <div><h2>Tools</h2>
+        <div class="tools"><span>Illustrator</span><span>Photoshop</span><span>InDesign</span><span>After Effects</span><span>Canva</span></div></div>
+        <div><h2>Education</h2>
+        <div class="caps">Law Degree</div>
+        <div class="role">In progress, alongside design work</div></div>
+      </div>
+    </div>
+    <div>
+      <h2>Work Experience</h2>
+      <div class="job">
+        <div class="caps">Ritu Matthew Agency | Dec 2025 – Present</div>
+        <div class="role">Graphic &amp; Brand Designer</div>
+        <p>Designed social media creatives and promotional campaigns for a range of brands. Also worked on logo design, packaging and brand identity projects, developing visual assets across digital and print platforms.</p>
+      </div>
+      <div class="job">
+        <div class="caps">BondVerse | Jan 2026 – Oct 2026</div>
+        <div class="role">Brand Designer</div>
+        <p>Worked across branding, print and marketing design for clients across multiple industries. Created logos, brand identities and packaging for clients across healthcare, hospitality and interior design, along with print collaterals such as banners, signage, visiting cards and restaurant menus.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects">
+    <h2>Selected Projects</h2>
+    <div class="proj-grid">
+      <div class="proj">
+        <div class="proj-head"><img src="../../../public/img/tsh-mark.webp" alt="South House logo"><div><div class="pn">South House</div><div class="pt">Restaurant Branding · Hyderabad</div></div></div>
+        <p>Visual identity for a South Indian restaurant: logo, packaging design, menus and visiting cards.</p>
+      </div>
+      <div class="proj">
+        <div class="proj-head"><img src="../../../public/img/ss-mark.webp" alt="Style Space logo"><div><div class="pn">Style Space Design Studio</div><div class="pt">Brand Identity · Hyderabad</div></div></div>
+        <p>Brand identity for an interior design studio: logo, visual language and supporting collaterals.</p>
+      </div>
+      <div class="proj">
+        <div class="proj-head"><img src="../../../public/img/maison.webp" alt="Maison Bien logo"><div><div class="pn">Maison Bien</div><div class="pt">Logo Design · Hyderabad</div></div></div>
+        <p>Logo for a Hyderabad-based bakery and cake studio, reflecting its brand personality.</p>
+      </div>
+      <div class="proj">
+        <div class="proj-head"><img src="../../../public/img/inf0.webp" alt="Influmojo logo"><div><div class="pn">Influmojo</div><div class="pt">Brand Identity</div></div></div>
+        <p>Logo and brand identity for an influencer marketing platform, plus supporting brand assets.</p>
+      </div>
+      <div class="proj">
+        <div class="proj-head"><img src="../../../public/img/edition-living.webp" alt="Edition Living logo"><div><div class="pn">Edition Living</div><div class="pt">Brand Presentation · Dubai</div></div></div>
+        <p>Presentation layouts and visual assets for a Dubai-based interior design studio.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="ring"></div>
+  <div class="photo"><img src="../../../public/img/me.webp" alt="Portrait of Mansi Priya"></div>
+
+  <div class="name first">Mansi</div>
+  <div class="name last">Priya</div>
+  <div class="title">Brand Identity &amp; Packaging Designer</div>
+
+  <section class="lower">
+    <div class="about">
+      <h2>About Me</h2>
+      <p>Brand identity and packaging designer who turns messy, half-formed ideas into brands people want to look at, use and remember. I work in a minimal, modern style with a focus on clarity, emotion and purpose, taking projects from first concept to the finished system: logos, menus, packaging, stationery, social posts and brand guidelines.</p>
+      <a class="qr" href="https://mansi-priya.vercel.app"><img src="qr-magenta.svg" alt="QR code to portfolio"><span>Scan to view<br>the portfolio</span></a>
+    </div>
+    <div class="contacts">
+      <h2>Contacts</h2>
+      <dl>
+        <div><dt>Email</dt><dd><a href="mailto:mansi.ephemeral@gmail.com">mansi.ephemeral@gmail.com</a></dd></div>
+        <div><dt>Portfolio</dt><dd><a href="https://mansi-priya.vercel.app">mansi-priya.vercel.app</a></dd></div>
+        <div><dt>Behance</dt><dd><a href="https://www.behance.net/mansipriya1">behance.net/mansipriya1</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/brandsxomansi/">@brandsxomansi</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/mansi-priya-89548a359/">linkedin.com/in/mansi-priya</a></dd></div>
+        <div><dt>Location</dt><dd>India · open to remote</dd></div>
+      </dl>
+    </div>
+  </section>
+</body>
+</html>
