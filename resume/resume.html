@@ -47,7 +47,8 @@ a{color:inherit;text-decoration:none}
 .layers svg{width:3mm;height:3mm;flex:none;opacity:.75}
 .layers .k{margin-left:auto;font:400 6.4pt "Space Mono",monospace;opacity:.65}
 .chips{display:flex;flex-wrap:wrap;gap:1.5mm}
-.qr{position:absolute;left:5.5mm;right:5.5mm;bottom:5mm;display:flex;gap:3.5mm;align-items:center;border-top:.55mm solid var(--ink);padding-top:3.5mm}
+.bottom{display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center;margin-top:7mm}
+.qr{display:flex;gap:3mm;align-items:center;border:.4mm solid var(--ink);background:#fff;padding:2.2mm 3.5mm 2.2mm 2.2mm;box-shadow:1.2mm 1.2mm 0 var(--ink)}
 .qr img{width:19mm;height:19mm;border:.35mm solid var(--ink);padding:1mm;background:#fff}
 .qr span{font:400 7.2pt/1.35 "Space Mono",monospace}.qr b{display:block;font-size:15pt;color:var(--tom);line-height:1}
 .chips span{border:.3mm solid var(--ink);border-radius:10mm;padding:.5mm 2.4mm;font-size:7.8pt}
@@ -115,16 +116,17 @@ a{color:inherit;text-decoration:none}
   <hr class="rule">
   <h2 class="sec">Skills <small>/ layers</small></h2>
   <ul class="layers">
-    <li class="sel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Brand identity &amp; logo design<span class="k">01</span></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Packaging design<span class="k">02</span></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Brand guidelines &amp; systems<span class="k">03</span></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Menus, stationery &amp; print<span class="k">04</span></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Social media design<span class="k">05</span></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Typography &amp; layout<span class="k">06</span></li>
+    <li class="sel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Brand identity design<span class="k">01</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Logo &amp; packaging design<span class="k">02</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Print &amp; editorial design<span class="k">03</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Digital &amp; social media design<span class="k">04</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Typography &amp; layout<span class="k">05</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Creative concept development<span class="k">06</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Visual communication<span class="k">07</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Art direction<span class="k">08</span></li>
   </ul>
   <h2 class="sec" style="margin-top:4mm">Tools</h2>
-  <div class="chips"><span>Illustrator</span><span>Photoshop</span><span>Figma</span></div>
-  <a class="qr" href="https://mansi-priya.vercel.app"><img src="qr.svg" alt="QR code to mansi-priya.vercel.app"><span><b class="hand">scan me</b>for the full<br>portfolio &amp;<br>case studies →</span></a>
+  <div class="chips"><span>Illustrator</span><span>Photoshop</span><span>InDesign</span><span>After Effects</span><span>Canva</span></div>
 </section>
 
 <div class="tag">
@@ -171,10 +173,13 @@ a{color:inherit;text-decoration:none}
       <div><h4>Edition Living <em>brand presentation · Dubai</em></h4><p>Created brand presentation layouts and visual assets for a Dubai-based interior design studio, bringing together project imagery, typography and brand elements into a cohesive visual narrative.</p></div></li>
   </ul>
 
+  <div class="bottom">
   <div class="edu">
-    <h2 class="sec" style="margin-top:5mm">Education</h2>
+    <h2 class="sec" >Education</h2>
     <p><b>Law degree</b>, in progress</p>
     <p class="mono">studying law alongside design work</p>
+  </div>
+  <a class="qr" href="https://mansi-priya.vercel.app"><img src="qr.svg" alt="QR code to mansi-priya.vercel.app"><span><b class="hand">scan me</b>for the full<br>portfolio &amp;<br>case studies →</span></a>
   </div>
 </section>
 </body>
