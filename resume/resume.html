@@ -59,10 +59,6 @@ a{color:inherit;text-decoration:none}
 .right{position:absolute;left:91mm;right:10mm;top:19mm;bottom:10mm}
 .profile{font-size:9.6pt;line-height:1.5}
 .profile b{background:linear-gradient(transparent 58%,rgba(242,182,50,.55) 58%)}
-.stats{display:flex;gap:3mm;margin-top:3.2mm}
-.stat{flex:1;background:#fff;border:.4mm solid var(--ink);padding:2mm 2.6mm;box-shadow:1.2mm 1.2mm 0 var(--ink)}
-.stat b{display:block;font:800 15pt/1 "Bricolage Grotesque",sans-serif}
-.stat span{font:400 6.6pt/1.3 "Space Mono",monospace;color:var(--soft);display:block;margin-top:.8mm}
 .role{display:flex;justify-content:space-between;align-items:baseline;margin-top:6mm}
 .role h3{font:800 11pt "Bricolage Grotesque",sans-serif}
 .role .when{font:700 7.4pt "Space Mono",monospace;background:var(--ink);color:#fff;padding:.5mm 2mm}
@@ -76,15 +72,14 @@ a{color:inherit;text-decoration:none}
 .work h4{font:800 9.6pt/1.2 "Bricolage Grotesque",sans-serif;display:flex;justify-content:space-between;gap:2mm}
 .work h4 em{font:400 6.5pt "Space Mono",monospace;font-style:normal;color:var(--tom);white-space:nowrap;align-self:center}
 .work p{font-size:8.2pt;line-height:1.38;color:var(--soft);margin-top:.4mm}
-.also{font-size:8.2pt;margin:1mm 0 0;padding:2.2mm 3mm;border:.35mm dashed var(--ink);background:rgba(255,255,255,.7)}
-.also b{font-weight:800}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:5.5mm}
+.exp{list-style:none;position:relative;padding-left:5.5mm}
+.exp::before{content:"";position:absolute;left:1.3mm;top:2mm;bottom:4mm;border-left:.45mm solid var(--ink)}
+.exp li{position:relative;margin-bottom:4mm}
+.exp li::before{content:"";position:absolute;left:-5.6mm;top:1.4mm;width:2.6mm;height:2.6mm;background:var(--sun);border:.45mm solid var(--ink)}
+.exp .role{margin-top:0}
+.exp .role-sub{margin:.4mm 0 1.2mm;color:var(--tom);font-weight:700}
+.exp li>p:last-child{font-size:8.5pt;line-height:1.45;color:var(--soft)}
 .edu p{font-size:8.6pt}.edu .mono{font-size:6.8pt;color:var(--soft);margin-top:.6mm}
-.swatches{display:flex;gap:1.6mm;margin-top:1mm}
-.swatches i{width:8mm;height:8mm;border:.35mm solid var(--ink);display:block}
-.swatches+.mono{font-size:6.4pt;color:var(--soft);margin-top:1.2mm}
-.jerry{position:absolute;right:0;bottom:0;transform:rotate(-3deg);background:#fff;padding:2.2mm 3mm;box-shadow:0 2mm 4mm rgba(27,22,80,.18);font-size:12pt;line-height:1.05;max-width:52mm;text-align:center}
-.jerry::before{content:"";position:absolute;top:-2.2mm;left:50%;margin-left:-8mm;width:16mm;height:4.5mm;background:rgba(242,182,50,.75);transform:rotate(3deg)}
 </style>
 </head>
 <body>
@@ -152,14 +147,17 @@ a{color:inherit;text-decoration:none}
 <section class="right">
   <h2 class="sec">My profile</h2>
   <p class="profile">Brand identity and packaging designer who turns <b>messy, half-formed ideas into brands people want to look at, use and remember.</b> I work in a minimal, modern style with a focus on clarity, emotion and purpose, taking projects from first concept to the finished system: logos, menus, packaging, stationery, social posts and brand guidelines.</p>
-  <div class="stats">
-    <div class="stat"><b>11</b><span>brand identity projects</span></div>
-    <div class="stat"><b>5</b><span>food &amp; café brands</span></div>
-    <div class="stat"><b>1</b><span>full brand guideline book</span></div>
-  </div>
+  <h2 class="sec" style="margin-top:6mm">Work experience</h2>
+  <ul class="exp">
+    <li><div class="role"><h3>Graphic &amp; Brand Designer</h3><span class="when">DEC 2025 – PRESENT</span></div>
+      <p class="role-sub">Ritu Matthew Agency</p>
+      <p>Designed social media creatives and promotional campaigns for a range of brands. Also worked on logo design, packaging and brand identity projects, developing visual assets across digital and print platforms.</p></li>
+    <li><div class="role"><h3>Brand Designer</h3><span class="when">JAN 2026 – OCT 2026</span></div>
+      <p class="role-sub">BondVerse</p>
+      <p>Worked across branding, print and marketing design for clients across multiple industries. Created logos, brand identities and packaging for clients across healthcare, hospitality and interior design, along with print collaterals such as banners, signage, visiting cards and restaurant menus.</p></li>
+  </ul>
 
-  <div class="role"><h3>Freelance Brand &amp; Packaging Designer</h3><span class="when">2025 – NOW</span></div>
-  <p class="role-sub">Self-employed · remote · clients across India</p>
+  <h2 class="sec" style="margin-top:6mm">Projects</h2>
   <ul class="work">
     <li><div class="thumb" style="background:#e36a38"><img src="../public/img/inf0.webp" alt=""></div>
       <div><h4>Influmojo <em>identity · guidelines</em></h4><p>Identity for an influencer-marketing platform: the “im” monogram, wordmark, colour system and a full brand guideline document covering logo usage, clear space, type and colour.</p></div></li>
@@ -172,22 +170,12 @@ a{color:inherit;text-decoration:none}
     <li><div class="thumb"><img src="../public/img/dfirst.webp" alt=""></div>
       <div><h4>D’ First Cafe <em>badge logo</em></h4><p>Forest-green badge for a neighbourhood café, built around a textured takeaway cup with a coffee bean.</p></div></li>
   </ul>
-  <p class="also"><b>Also designed for:</b> Procaf (logo &amp; cup packaging) · UNYT / Universal Impex (identity &amp; social) · Bondverse (logo &amp; campaign posts) · Abhi Tiffins · Griha · Anantha</p>
 
-  <div class="two">
-    <div class="edu">
-      <h2 class="sec">Education</h2>
-      <p><b>Law degree</b>, in progress</p>
-      <p class="mono">studying law alongside design work</p>
-    </div>
-    <div>
-      <h2 class="sec">Palette I'm into</h2>
-      <div class="swatches"><i style="background:#1b1650"></i><i style="background:#f2b632"></i><i style="background:#d9412b"></i><i style="background:#5e1a2e"></i><i style="background:#1f5c4a"></i></div>
-      <p class="mono">#1B1650 #F2B632 #D9412B</p>
-    </div>
+  <div class="edu">
+    <h2 class="sec" style="margin-top:5mm">Education</h2>
+    <p><b>Law degree</b>, in progress</p>
+    <p class="mono">studying law alongside design work</p>
   </div>
-
-  <div class="jerry hand">Approved by Jerry,<br>Creative Director (the cat)</div>
 </section>
 </body>
 </html>
