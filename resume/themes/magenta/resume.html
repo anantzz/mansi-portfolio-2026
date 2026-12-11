@@ -49,9 +49,9 @@
     text-align: center; padding: 1.1mm 1mm; white-space: nowrap; font-stretch: 100%;
   }
   .subrow { margin-top: 5.5mm; display: grid; grid-template-columns: 1fr auto; column-gap: 5mm; align-items: end; }
-  .tools { display: flex; flex-wrap: wrap; gap: 1mm 3.5mm; font-size: 8.6pt; font-weight: 500; }
-  .tools span { white-space: nowrap; }
-  .tools span::before { content: ""; display: inline-block; width: 1.2mm; height: 1.2mm; border-radius: 50%; background: var(--mag); margin-right: 1.6mm; vertical-align: 0.35mm; }
+  .tools { display: grid; grid-template-columns: max-content max-content; gap: 1.3mm 7mm; font-size: 8.6pt; font-weight: 500; }
+  .tools span { white-space: nowrap; display: flex; align-items: center; line-height: 1.2; }
+  .tools span::before { content: ""; flex: none; width: 1.3mm; height: 1.3mm; border-radius: 50%; background: var(--mag); margin-right: 2mm; }
   .caps { text-transform: uppercase; font-weight: 600; font-size: 9.6pt; letter-spacing: 0.01em; }
   .role { font-style: italic; font-size: 8.8pt; margin-top: 0.4mm; }
   .job + .job { margin-top: 4mm; }
@@ -87,16 +87,16 @@
 
   /* ---------- lower columns ---------- */
   .lower {
-    position: absolute; left: 14mm; width: 84mm; top: calc(var(--split) + 49mm); bottom: 9mm;
+    position: absolute; left: 14mm; width: 118mm; top: calc(var(--split) + 48mm); bottom: 8mm;
     color: #fff; display: flex; flex-direction: column; z-index: 3;
   }
   .lower h2 { font-size: 16pt; margin-bottom: 3mm; }
-  .about { padding-bottom: 4.5mm; margin-bottom: 4.5mm; border-bottom: 0.3mm solid rgba(255,255,255,.7); }
+  .about { padding-bottom: 4mm; margin-bottom: 4mm; border-bottom: 0.3mm solid rgba(255,255,255,.7); }
   .about p { font-size: 8.6pt; line-height: 1.45; }
   .contacts { }
-  .contacts dl { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm 5mm; }
+  .contacts dl { display: grid; grid-template-columns: repeat(3, max-content); grid-template-rows: auto auto; grid-auto-flow: column; justify-content: space-between; gap: 2.2mm 4mm; }
   .contacts dt { font-size: 6.6pt; letter-spacing: .14em; text-transform: uppercase; opacity: .72; line-height: 1.1; }
-  .contacts dd { font-size: 8.6pt; font-weight: 600; line-height: 1.2; }
+  .contacts dd { font-size: 8.2pt; font-weight: 600; line-height: 1.2; }
   .qr { display: flex; flex-direction: column; align-items: center; gap: 1.2mm; text-align: center; }
   .qr img { width: 15mm; height: 15mm; display: block; border-radius: 1.2mm; border: 0.25mm solid var(--mag); padding: 0.9mm; }
   .qr span { font-size: 6pt; letter-spacing: .12em; text-transform: uppercase; line-height: 1.35; }
@@ -177,16 +177,16 @@
   <section class="lower">
     <div class="about">
       <h2>About Me</h2>
-      <p>Logo and packaging designer who turns messy, half-formed ideas into brands people want to look at, use and remember. I work in a minimal, modern style with a focus on clarity, emotion and purpose.</p>
+      <p>I’m a graphic designer interested in building thoughtful visual identities and creating design that gives brands a distinct personality. My work spans brand identity, packaging and digital design, with a focus on typography, visual storytelling and exploring ideas beyond the conventional. I enjoy approaching problems with curiosity, experimenting with different visual directions and translating concepts into cohesive, meaningful design experiences.</p>
     </div>
     <div class="contacts">
       <h2>Contacts</h2>
       <dl>
         <div><dt>Email</dt><dd><a href="mailto:mansi.ephemeral@gmail.com">mansi.ephemeral@gmail.com</a></dd></div>
-        <div><dt>Portfolio</dt><dd><a href="https://mansi-priya.vercel.app">mansi-priya.vercel.app</a></dd></div>
-        <div><dt>Behance</dt><dd><a href="https://www.behance.net/mansipriya1">behance.net/mansipriya1</a></dd></div>
-        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/brandsxomansi/">@brandsxomansi</a></dd></div>
         <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/mansi-priya-89548a359/">linkedin.com/in/mansi-priya</a></dd></div>
+        <div><dt>Portfolio</dt><dd><a href="https://mansi-priya.vercel.app">mansi-priya.vercel.app</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/brandsxomansi/">@brandsxomansi</a></dd></div>
+        <div><dt>Behance</dt><dd><a href="https://www.behance.net/mansipriya1">behance.net/mansipriya1</a></dd></div>
         <div><dt>Location</dt><dd>Bangalore, India</dd></div>
       </dl>
     </div>
