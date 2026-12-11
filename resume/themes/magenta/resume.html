@@ -21,7 +21,7 @@
   body {
     width: 210mm; height: 297mm; overflow: hidden; position: relative;
     background: var(--cream); color: var(--mag);
-    font-family: "Archivo", sans-serif; font-size: 9.2pt; line-height: 1.36; font-stretch: 94%;
+    font-family: "Archivo", sans-serif; font-size: 10pt; line-height: 1.36; font-stretch: 100%;
   }
   a { color: inherit; text-decoration: none; }
 
@@ -49,57 +49,61 @@
     text-align: center; padding: 1.1mm 1mm; white-space: nowrap; font-stretch: 100%;
   }
   .subrow { margin-top: 5.5mm; display: grid; grid-template-columns: 1fr auto; column-gap: 5mm; align-items: end; }
-  .tools { display: grid; grid-template-columns: max-content max-content; gap: 1.3mm 7mm; font-size: 9.4pt; font-weight: 500; }
+  .tools { display: grid; grid-template-columns: max-content max-content; gap: 1.3mm 7mm; font-size: 10pt; font-weight: 500; }
   .tools span { white-space: nowrap; display: flex; align-items: center; line-height: 1.2; }
   .tools span::before { content: ""; flex: none; width: 1.3mm; height: 1.3mm; border-radius: 50%; background: var(--mag); margin-right: 2mm; }
   .caps { text-transform: uppercase; font-weight: 600; font-size: 10.4pt; letter-spacing: 0.01em; }
   .role { font-style: italic; font-size: 9.6pt; margin-top: 0.4mm; }
-  .job + .job { margin-top: 4mm; }
-  .job p { margin-top: 1.3mm; color: #5b2a45; }
+  .job + .job { margin-top: 3.4mm; }
+  .job p { margin-top: 1.1mm; color: #5b2a45; line-height: 1.3; }
 
   /* ---------- projects ---------- */
-  .projects { position: absolute; left: 14mm; right: 14mm; top: 89mm; }
+  .projects { position: absolute; left: 14mm; right: 14mm; top: 85mm; }
   .projects h2 { display: flex; align-items: baseline; gap: 4mm; }
   .projects h2 small { font-size: 8.8pt; font-stretch: 100%; font-weight: 500; letter-spacing: .08em; opacity: .75; }
-  .proj-grid { display: grid; grid-template-columns: repeat(5, 1fr); column-gap: 4mm; }
-  .proj { }
-  .proj-head img { margin-bottom: 2mm; }
+  .proj-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 7mm; align-items: start; margin-top: 1mm; }
+  .proj-col { display: flex; flex-direction: column; gap: 2.6mm; }
+  .proj { display: grid; grid-template-columns: 10mm 1fr; grid-template-rows: min-content 1fr; column-gap: 3mm; align-items: start; }
+  .proj-head { display: contents; }
+  .proj-head > div { grid-column: 2; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 2mm; }
+  .proj > p { grid-column: 2; }
+  .proj-head img { grid-row: 1 / span 2; margin-top: 0.6mm; }
   .proj img {
     width: 10mm; height: 10mm; border-radius: 2mm; display: block; object-fit: cover;
     box-shadow: 0 0 0 0.25mm rgba(155,31,99,.35);
   }
   .proj .pn { font-weight: 800; font-stretch: 78%; font-size: 11.4pt; text-transform: uppercase; line-height: 1.05; }
-  .proj .pt { font-style: italic; font-size: 8.4pt; margin-top: .5mm; line-height: 1.2; }
-  .proj p { font-size: 8.6pt; line-height: 1.32; margin-top: 1.4mm; color: #5b2a45; }
+  .proj .pt { font-style: italic; font-size: 8.6pt; line-height: 1.2; }
+  .proj p { font-size: 10pt; line-height: 1.32; margin-top: 0.8mm; color: #5b2a45; }
 
   /* ---------- name ---------- */
   .name {
     position: absolute; left: 11.5mm; font-weight: 900; font-stretch: 100%;
-    font-size: 96pt; line-height: 0.78; letter-spacing: -0.055em;
+    font-size: 82pt; line-height: 0.78; letter-spacing: -0.055em;
   }
   .name.first { color: var(--mag); bottom: calc(297mm - var(--split) - 0.2mm); }
   .name.last  { color: #fff; top: calc(var(--split) + 4.2mm); }
   .title {
-    position: absolute; left: 14mm; top: calc(var(--split) + 37.5mm); color: #fff;
+    position: absolute; left: 14mm; top: calc(var(--split) + 32mm); color: #fff;
     font-weight: 600; font-size: 10pt; letter-spacing: 0.22em; text-transform: uppercase;
   }
   .title::before { content: ""; display: inline-block; width: 9mm; height: 0.35mm; background: #fff; vertical-align: middle; margin-right: 3mm; }
 
   /* ---------- lower columns ---------- */
   .lower {
-    position: absolute; left: 14mm; width: 118mm; top: calc(var(--split) + 44.5mm); bottom: 7mm;
+    position: absolute; left: 14mm; width: 118mm; top: calc(var(--split) + 38.5mm); bottom: 7mm;
     color: #fff; display: flex; flex-direction: column; z-index: 3;
   }
   .lower h2 { font-size: 17pt; margin-bottom: 3mm; }
   .about { padding-bottom: 3mm; margin-bottom: 3mm; border-bottom: 0.3mm solid rgba(255,255,255,.7); }
-  .about p { font-size: 9.3pt; line-height: 1.45; }
+  .about p { font-size: 10pt; line-height: 1.4; }
   .contacts { }
   .contacts dl { display: grid; grid-template-columns: repeat(3, max-content); grid-template-rows: auto auto; grid-auto-flow: column; justify-content: space-between; gap: 1.8mm 4mm; }
   .contacts dt { font-size: 7.3pt; letter-spacing: .14em; text-transform: uppercase; opacity: .72; line-height: 1.1; }
   .contacts dd { font-size: 8.8pt; font-weight: 600; line-height: 1.2; }
   .qr { display: flex; flex-direction: column; align-items: center; gap: 1.2mm; text-align: center; }
   .qr img { width: 15mm; height: 15mm; display: block; border-radius: 1.2mm; border: 0.25mm solid var(--mag); padding: 0.9mm; }
-  .qr span { font-size: 6.8pt; letter-spacing: .12em; text-transform: uppercase; line-height: 1.35; }
+  .qr span { white-space: nowrap; font-size: 6.8pt; letter-spacing: .12em; text-transform: uppercase; line-height: 1.35; }
 
   /* ---------- portrait (background removed) ---------- */
   .cutout { position: absolute; right: -20mm; top: 160mm; width: 128mm; height: auto; display: block; z-index: 2; }
@@ -145,25 +149,29 @@
   <section class="projects">
     <h2>Selected Projects</h2>
     <div class="proj-grid">
-      <div class="proj">
-        <div class="proj-head"><img src="../../../public/img/tsh-mark.webp" alt="South House logo"><div><div class="pn">South House</div><div class="pt">Restaurant Branding · Hyderabad</div></div></div>
-        <p>Visual identity for a South Indian restaurant: logo, packaging design, menus and visiting cards.</p>
+      <div class="proj-col">
+        <div class="proj">
+          <div class="proj-head"><img src="../../../public/img/tsh-mark.webp" alt="South House logo"><div><div class="pn">South House</div><div class="pt">Restaurant Branding · Hyderabad</div></div></div>
+          <p>Visual identity for a South Indian restaurant: logo, packaging design, menus and visiting cards.</p>
+        </div>
+        <div class="proj">
+          <div class="proj-head"><img src="../../../public/img/maison.webp" alt="Maison Bien logo"><div><div class="pn">Maison Bien</div><div class="pt">Logo Design · Hyderabad</div></div></div>
+          <p>Logo for a Hyderabad-based bakery and cake studio, reflecting its brand personality.</p>
+        </div>
+        <div class="proj">
+          <div class="proj-head"><img src="../../../public/img/edition-living.webp" alt="Edition Living logo"><div><div class="pn">Edition Living</div><div class="pt">Brand Presentation · Dubai</div></div></div>
+          <p>Presentation layouts and visual assets for a Dubai-based interior design studio.</p>
+        </div>
       </div>
-      <div class="proj">
-        <div class="proj-head"><img src="../../../public/img/ss-mark.webp" alt="Style Space logo"><div><div class="pn">Style Space Design Studio</div><div class="pt">Brand Identity · Hyderabad</div></div></div>
-        <p>Brand identity for an interior design studio: logo, visual language and supporting collaterals.</p>
-      </div>
-      <div class="proj">
-        <div class="proj-head"><img src="../../../public/img/maison.webp" alt="Maison Bien logo"><div><div class="pn">Maison Bien</div><div class="pt">Logo Design · Hyderabad</div></div></div>
-        <p>Logo for a Hyderabad-based bakery and cake studio, reflecting its brand personality.</p>
-      </div>
-      <div class="proj">
-        <div class="proj-head"><img src="../../../public/img/inf0.webp" alt="Influmojo logo"><div><div class="pn">Influmojo</div><div class="pt">Brand Identity</div></div></div>
-        <p>Logo and brand identity for an influencer marketing platform, plus supporting brand assets.</p>
-      </div>
-      <div class="proj">
-        <div class="proj-head"><img src="../../../public/img/edition-living.webp" alt="Edition Living logo"><div><div class="pn">Edition Living</div><div class="pt">Brand Presentation · Dubai</div></div></div>
-        <p>Presentation layouts and visual assets for a Dubai-based interior design studio.</p>
+      <div class="proj-col">
+        <div class="proj">
+          <div class="proj-head"><img src="../../../public/img/ss-mark.webp" alt="Style Space logo"><div><div class="pn">Style Space Design Studio</div><div class="pt">Brand Identity · Hyderabad</div></div></div>
+          <p>Brand identity for an interior design studio: logo, visual language and supporting collaterals.</p>
+        </div>
+        <div class="proj">
+          <div class="proj-head"><img src="../../../public/img/inf0.webp" alt="Influmojo logo"><div><div class="pn">Influmojo</div><div class="pt">Brand Identity</div></div></div>
+          <p>Logo and brand identity for an influencer marketing platform, plus supporting brand assets.</p>
+        </div>
       </div>
     </div>
   </section>
