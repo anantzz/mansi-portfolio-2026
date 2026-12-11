@@ -12,7 +12,7 @@
     --cream: #fdf8ef;
     --mag: #9b1f63;
     --mag-d: #8e1a5b;
-    --split: 175mm;
+    --split: 179mm;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -21,7 +21,7 @@
   body {
     width: 210mm; height: 297mm; overflow: hidden; position: relative;
     background: var(--cream); color: var(--mag);
-    font-family: "Archivo", sans-serif; font-size: 8.4pt; line-height: 1.36; font-stretch: 94%;
+    font-family: "Archivo", sans-serif; font-size: 9.2pt; line-height: 1.36; font-stretch: 94%;
   }
   a { color: inherit; text-decoration: none; }
 
@@ -33,76 +33,76 @@
 
   /* ---------- headings ---------- */
   h2 {
-    font-weight: 800; font-stretch: 72%; font-size: 17pt; line-height: 1;
-    text-transform: uppercase; letter-spacing: -0.01em; margin-bottom: 3.6mm;
+    font-weight: 800; font-stretch: 72%; font-size: 18pt; line-height: 1;
+    text-transform: uppercase; letter-spacing: -0.01em; margin-bottom: 3mm;
   }
 
   /* ---------- upper area ---------- */
   .upper {
-    position: absolute; left: 14mm; right: 14mm; top: 11.5mm;
+    position: absolute; left: 14mm; right: 14mm; top: 9.5mm;
     display: grid; grid-template-columns: 76mm 1fr; column-gap: 12mm;
   }
   .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8mm 2mm; }
   .chip {
     border: 0.25mm solid var(--mag); border-radius: 10mm;
-    font-size: 6.9pt; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
+    font-size: 7.5pt; font-weight: 500; letter-spacing: 0.015em; text-transform: uppercase;
     text-align: center; padding: 1.1mm 1mm; white-space: nowrap; font-stretch: 100%;
   }
   .subrow { margin-top: 5.5mm; display: grid; grid-template-columns: 1fr auto; column-gap: 5mm; align-items: end; }
-  .tools { display: grid; grid-template-columns: max-content max-content; gap: 1.3mm 7mm; font-size: 8.6pt; font-weight: 500; }
+  .tools { display: grid; grid-template-columns: max-content max-content; gap: 1.3mm 7mm; font-size: 9.4pt; font-weight: 500; }
   .tools span { white-space: nowrap; display: flex; align-items: center; line-height: 1.2; }
   .tools span::before { content: ""; flex: none; width: 1.3mm; height: 1.3mm; border-radius: 50%; background: var(--mag); margin-right: 2mm; }
-  .caps { text-transform: uppercase; font-weight: 600; font-size: 9.6pt; letter-spacing: 0.01em; }
-  .role { font-style: italic; font-size: 8.8pt; margin-top: 0.4mm; }
+  .caps { text-transform: uppercase; font-weight: 600; font-size: 10.4pt; letter-spacing: 0.01em; }
+  .role { font-style: italic; font-size: 9.6pt; margin-top: 0.4mm; }
   .job + .job { margin-top: 4mm; }
   .job p { margin-top: 1.3mm; color: #5b2a45; }
 
   /* ---------- projects ---------- */
-  .projects { position: absolute; left: 14mm; right: 14mm; top: 86mm; }
+  .projects { position: absolute; left: 14mm; right: 14mm; top: 89mm; }
   .projects h2 { display: flex; align-items: baseline; gap: 4mm; }
-  .projects h2 small { font-size: 8pt; font-stretch: 100%; font-weight: 500; letter-spacing: .08em; opacity: .75; }
-  .proj-grid { display: grid; grid-template-columns: repeat(5, 1fr); column-gap: 5mm; }
+  .projects h2 small { font-size: 8.8pt; font-stretch: 100%; font-weight: 500; letter-spacing: .08em; opacity: .75; }
+  .proj-grid { display: grid; grid-template-columns: repeat(5, 1fr); column-gap: 4mm; }
   .proj { }
   .proj-head img { margin-bottom: 2mm; }
   .proj img {
     width: 10mm; height: 10mm; border-radius: 2mm; display: block; object-fit: cover;
     box-shadow: 0 0 0 0.25mm rgba(155,31,99,.35);
   }
-  .proj .pn { font-weight: 800; font-stretch: 78%; font-size: 10.5pt; text-transform: uppercase; line-height: 1.05; }
-  .proj .pt { font-style: italic; font-size: 8pt; margin-top: .5mm; line-height: 1.2; }
-  .proj p { font-size: 8pt; line-height: 1.32; margin-top: 1.4mm; color: #5b2a45; }
+  .proj .pn { font-weight: 800; font-stretch: 78%; font-size: 11.4pt; text-transform: uppercase; line-height: 1.05; }
+  .proj .pt { font-style: italic; font-size: 8.4pt; margin-top: .5mm; line-height: 1.2; }
+  .proj p { font-size: 8.6pt; line-height: 1.32; margin-top: 1.4mm; color: #5b2a45; }
 
   /* ---------- name ---------- */
   .name {
     position: absolute; left: 11.5mm; font-weight: 900; font-stretch: 100%;
-    font-size: 104pt; line-height: 0.78; letter-spacing: -0.055em;
+    font-size: 96pt; line-height: 0.78; letter-spacing: -0.055em;
   }
   .name.first { color: var(--mag); bottom: calc(297mm - var(--split) - 0.2mm); }
   .name.last  { color: #fff; top: calc(var(--split) + 4.2mm); }
   .title {
-    position: absolute; left: 14mm; top: calc(var(--split) + 41mm); color: #fff;
-    font-weight: 600; font-size: 9.4pt; letter-spacing: 0.22em; text-transform: uppercase;
+    position: absolute; left: 14mm; top: calc(var(--split) + 37.5mm); color: #fff;
+    font-weight: 600; font-size: 10pt; letter-spacing: 0.22em; text-transform: uppercase;
   }
   .title::before { content: ""; display: inline-block; width: 9mm; height: 0.35mm; background: #fff; vertical-align: middle; margin-right: 3mm; }
 
   /* ---------- lower columns ---------- */
   .lower {
-    position: absolute; left: 14mm; width: 118mm; top: calc(var(--split) + 48mm); bottom: 8mm;
+    position: absolute; left: 14mm; width: 118mm; top: calc(var(--split) + 44.5mm); bottom: 7mm;
     color: #fff; display: flex; flex-direction: column; z-index: 3;
   }
-  .lower h2 { font-size: 16pt; margin-bottom: 3mm; }
-  .about { padding-bottom: 4mm; margin-bottom: 4mm; border-bottom: 0.3mm solid rgba(255,255,255,.7); }
-  .about p { font-size: 8.6pt; line-height: 1.45; }
+  .lower h2 { font-size: 17pt; margin-bottom: 3mm; }
+  .about { padding-bottom: 3mm; margin-bottom: 3mm; border-bottom: 0.3mm solid rgba(255,255,255,.7); }
+  .about p { font-size: 9.3pt; line-height: 1.45; }
   .contacts { }
-  .contacts dl { display: grid; grid-template-columns: repeat(3, max-content); grid-template-rows: auto auto; grid-auto-flow: column; justify-content: space-between; gap: 2.2mm 4mm; }
-  .contacts dt { font-size: 6.6pt; letter-spacing: .14em; text-transform: uppercase; opacity: .72; line-height: 1.1; }
-  .contacts dd { font-size: 8.2pt; font-weight: 600; line-height: 1.2; }
+  .contacts dl { display: grid; grid-template-columns: repeat(3, max-content); grid-template-rows: auto auto; grid-auto-flow: column; justify-content: space-between; gap: 1.8mm 4mm; }
+  .contacts dt { font-size: 7.3pt; letter-spacing: .14em; text-transform: uppercase; opacity: .72; line-height: 1.1; }
+  .contacts dd { font-size: 8.8pt; font-weight: 600; line-height: 1.2; }
   .qr { display: flex; flex-direction: column; align-items: center; gap: 1.2mm; text-align: center; }
   .qr img { width: 15mm; height: 15mm; display: block; border-radius: 1.2mm; border: 0.25mm solid var(--mag); padding: 0.9mm; }
-  .qr span { font-size: 6pt; letter-spacing: .12em; text-transform: uppercase; line-height: 1.35; }
+  .qr span { font-size: 6.8pt; letter-spacing: .12em; text-transform: uppercase; line-height: 1.35; }
 
   /* ---------- portrait (background removed) ---------- */
-  .cutout { position: absolute; right: -20mm; top: 158mm; width: 128mm; height: auto; display: block; z-index: 2; }
+  .cutout { position: absolute; right: -20mm; top: 160mm; width: 128mm; height: auto; display: block; z-index: 2; }
 </style>
 </head>
 <body>
