@@ -48,8 +48,8 @@
     font-size: 6.9pt; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
     text-align: center; padding: 1.1mm 1mm; white-space: nowrap; font-stretch: 100%;
   }
-  .subrow { display: grid; grid-template-columns: 37mm 1fr; column-gap: 5mm; margin-top: 5.5mm; }
-  .tools { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0.8mm 3.6mm; font-size: 8.6pt; font-weight: 500; }
+  .subrow { margin-top: 5.5mm; display: grid; grid-template-columns: 1fr auto; column-gap: 5mm; align-items: end; }
+  .tools { display: flex; flex-wrap: wrap; gap: 1mm 3.5mm; font-size: 8.6pt; font-weight: 500; }
   .tools span { white-space: nowrap; }
   .tools span::before { content: ""; display: inline-block; width: 1.2mm; height: 1.2mm; border-radius: 50%; background: var(--mag); margin-right: 1.6mm; vertical-align: 0.35mm; }
   .caps { text-transform: uppercase; font-weight: 600; font-size: 9.6pt; letter-spacing: 0.01em; }
@@ -87,36 +87,22 @@
 
   /* ---------- lower columns ---------- */
   .lower {
-    position: absolute; left: 14mm; width: 128mm; top: calc(var(--split) + 49mm); bottom: 8.5mm;
-    color: #fff; display: grid; grid-template-columns: 62mm 1fr; column-gap: 0;
+    position: absolute; left: 14mm; width: 84mm; top: calc(var(--split) + 49mm); bottom: 9mm;
+    color: #fff; display: flex; flex-direction: column; z-index: 3;
   }
   .lower h2 { font-size: 16pt; margin-bottom: 3mm; }
-  .about { display: flex; flex-direction: column; padding-right: 6mm; border-right: 0.3mm solid rgba(255,255,255,.7); }
+  .about { padding-bottom: 4.5mm; margin-bottom: 4.5mm; border-bottom: 0.3mm solid rgba(255,255,255,.7); }
   .about p { font-size: 8.6pt; line-height: 1.45; }
-  .contacts { padding-left: 6mm; }
-  .contacts dl { display: grid; grid-template-columns: 1fr; row-gap: 1.9mm; }
+  .contacts { }
+  .contacts dl { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm 5mm; }
   .contacts dt { font-size: 6.6pt; letter-spacing: .14em; text-transform: uppercase; opacity: .72; line-height: 1.1; }
   .contacts dd { font-size: 8.6pt; font-weight: 600; line-height: 1.2; }
-  .qr { margin-top: auto; display: flex; align-items: center; gap: 3mm; }
-  .qr img { width: 12.5mm; height: 12.5mm; display: block; border-radius: 1.2mm; background: var(--cream); padding: 0.9mm; }
-  .qr span { font-size: 6.6pt; letter-spacing: .14em; text-transform: uppercase; line-height: 1.45; opacity: .85; }
+  .qr { display: flex; flex-direction: column; align-items: center; gap: 1.2mm; text-align: center; }
+  .qr img { width: 15mm; height: 15mm; display: block; border-radius: 1.2mm; border: 0.25mm solid var(--mag); padding: 0.9mm; }
+  .qr span { font-size: 6pt; letter-spacing: .12em; text-transform: uppercase; line-height: 1.35; }
 
-  /* ---------- portrait ---------- */
-  .photo {
-    position: absolute; right: 12mm; top: 136mm; width: 56mm; height: 161mm;
-    border-radius: 28mm 28mm 0 0; overflow: hidden;
-    border: 1.6mm solid var(--cream); border-bottom: 0;
-    box-shadow: 0 0 0 0.3mm var(--mag);
-  }
-  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
-  .ring {
-    position: absolute; right: 8.6mm; top: 132.6mm; width: 62.8mm; height: 164.4mm;
-    border: 0.3mm solid var(--mag); border-radius: 31.4mm 31.4mm 0 0; border-bottom: 0;
-  }
-  .ring::after { /* white continuation of the ring over the magenta */
-    content: ""; position: absolute; left: -0.3mm; right: -0.3mm; top: calc(var(--split) - 132.6mm); bottom: 0;
-    border: 0.3mm solid rgba(255,255,255,.75); border-top: 0; border-bottom: 0;
-  }
+  /* ---------- portrait (background removed) ---------- */
+  .cutout { position: absolute; right: -20mm; top: 158mm; width: 128mm; height: auto; display: block; z-index: 2; }
 </style>
 </head>
 <body>
@@ -138,9 +124,7 @@
       <div class="subrow">
         <div><h2>Tools</h2>
         <div class="tools"><span>Illustrator</span><span>Photoshop</span><span>InDesign</span><span>After Effects</span><span>Canva</span></div></div>
-        <div><h2>Education</h2>
-        <div class="caps">Law Degree</div>
-        <div class="role">In progress, alongside design work</div></div>
+        <a class="qr" href="https://mansi-priya.vercel.app"><img src="qr-magenta.svg" alt="QR code to portfolio"><span>Scan to view<br>the portfolio</span></a>
       </div>
     </div>
     <div>
@@ -184,18 +168,16 @@
     </div>
   </section>
 
-  <div class="ring"></div>
-  <div class="photo"><img src="../../../public/img/me.webp" alt="Portrait of Mansi Priya"></div>
 
   <div class="name first">Mansi</div>
   <div class="name last">Priya</div>
-  <div class="title">Brand Identity &amp; Packaging Designer</div>
+  <img class="cutout" src="me-cutout.webp" alt="Portrait of Mansi Priya">
+  <div class="title">Logo &amp; Packaging Designer</div>
 
   <section class="lower">
     <div class="about">
       <h2>About Me</h2>
-      <p>Brand identity and packaging designer who turns messy, half-formed ideas into brands people want to look at, use and remember. I work in a minimal, modern style with a focus on clarity, emotion and purpose, taking projects from first concept to the finished system: logos, menus, packaging, stationery, social posts and brand guidelines.</p>
-      <a class="qr" href="https://mansi-priya.vercel.app"><img src="qr-magenta.svg" alt="QR code to portfolio"><span>Scan to view<br>the portfolio</span></a>
+      <p>Logo and packaging designer who turns messy, half-formed ideas into brands people want to look at, use and remember. I work in a minimal, modern style with a focus on clarity, emotion and purpose.</p>
     </div>
     <div class="contacts">
       <h2>Contacts</h2>
@@ -205,9 +187,10 @@
         <div><dt>Behance</dt><dd><a href="https://www.behance.net/mansipriya1">behance.net/mansipriya1</a></dd></div>
         <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/brandsxomansi/">@brandsxomansi</a></dd></div>
         <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/mansi-priya-89548a359/">linkedin.com/in/mansi-priya</a></dd></div>
-        <div><dt>Location</dt><dd>India · open to remote</dd></div>
+        <div><dt>Location</dt><dd>Bangalore, India</dd></div>
       </dl>
     </div>
+
   </section>
 </body>
 </html>
