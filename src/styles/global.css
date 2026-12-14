@@ -38,11 +38,10 @@ h1,h2,h3{margin:0}
 
 /* ---------- ticker ---------- */
 .ticker{position:relative;background:var(--indigo);overflow:hidden;padding:12px 0;border-top:3px solid var(--indigo-d);border-bottom:3px solid var(--indigo-d)}
-.ticker .track{display:flex;width:max-content}
+.ticker .track{display:flex;width:max-content;will-change:transform;backface-visibility:hidden}
 .ticker .run{display:flex;align-items:center;gap:26px;padding-right:26px}
 .ticker .hl{white-space:nowrap;font-size:1.1rem;font-weight:700;color:var(--hl);letter-spacing:.01em}
 .ticker .sticker{width:46px;height:46px}
-.ticker .img-sticker{width:auto!important;height:46px!important;max-width:120px}
 .logo-ticker{padding:16px 0;border-top:0}
 .logo-ticker .run{gap:44px;padding-right:44px;min-height:70px}
 .logo-ticker .logo{display:block;flex:none;object-fit:contain}
@@ -311,11 +310,15 @@ footer .copy{padding:16px;font-weight:600;color:var(--soft)}
    Motion: off for prefers-reduced-motion; reveals need html.js.
    ========================================================= */
 @media(prefers-reduced-motion:no-preference){
-  .ticker .track{animation:marquee 32s linear infinite}
+  /* start sliding only once the fonts are in, so the strip's width is final */
+  .fonts-ready .ticker .track{animation:marquee 32s linear infinite}
   .logo-ticker .track{animation-duration:60s}
   .ticker.rev .track{animation-direction:reverse}
   .ticker:hover .track{animation-play-state:paused}
-  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @keyframes marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+  .ticker.off .track{animation-play-state:paused}
+  /* phones: keep the banners light (no per-sticker wobble or shadows inside the moving strip) */
+  @media(max-width:700px),(hover:none){.ticker .sticker{animation:none}.ticker .img-sticker{filter:none}}
   .ticker .sticker{animation:bob 2.4s ease-in-out infinite}
   .ticker .sticker:nth-child(4n){animation-delay:-.6s}.ticker .sticker:nth-child(4n+2){animation-delay:-1.2s}
   @keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-5px) rotate(6deg)}}

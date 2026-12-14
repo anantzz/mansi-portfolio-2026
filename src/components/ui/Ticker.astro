@@ -10,7 +10,7 @@ const kinds = stickers;
   <div class="track" aria-hidden="true">
     {[0, 1, 2, 3].map(() => (
       <div class="run">
-        {items.map((t, i) => (<><span class="hl">{t}</span><Sticker kind={kinds[i % kinds.length]} size={46} /></>))}
+        {items.map((t, i) => (<><span class="hl">{t}</span><Sticker kind={kinds[i % kinds.length]} h={46} /></>))}
       </div>
     ))}
   </div>

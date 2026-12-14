@@ -1,8 +1,9 @@
 ---
 // Original sticker characters with a white die-cut edge.
 export type StickerKind = 'heart' | 'flower' | 'star' | 'splat' | 'smile' | 'frog' | 'skeleton' | 'breakdown' | 'braincat' | 'laptop' | 'bubbles' | 'cries' | 'banana' | 'chick' | 'web' | 'designer' | 'idesign';
-interface Props { kind?: StickerKind; size?: number; style?: string; class?: string }
-const { kind = 'heart', size = 80, style = '', class: cls = '' } = Astro.props;
+// h: draw at a fixed height (used in the banners so their width never changes while images load)
+interface Props { kind?: StickerKind; size?: number; h?: number; style?: string; class?: string }
+const { kind = 'heart', size = 80, h, style = '', class: cls = '' } = Astro.props;
 const ink = '#1f2170';
 const shapes: Record<string, { fill: string; d: string }> = {
   heart: { fill: '#f26d7d', d: 'M50 88 C 22 68, 6 50, 10 31 C 14 13, 38 9, 50 27 C 62 9, 86 13, 90 31 C 94 50, 78 68, 50 88Z' },
@@ -27,10 +28,13 @@ const photos: Record<string, [string, string, number]> = {
 };
 const photo = photos[kind];
 const k = photo ? Math.sqrt(Math.min(photo[2], 2.4)) : 1;
-const pw = Math.round(size * k), ph = photo ? Math.round(pw / photo[2]) : size;
+let pw = Math.round(size * k), ph = photo ? Math.round(pw / photo[2]) : size;
+if (photo && h) { ph = h; pw = Math.round(h * photo[2]); if (pw > 120) { pw = 120; ph = Math.round(120 / photo[2]); } }
+// small stickers use a lighter copy of the image (sm/ is 170px max, enough for 2x screens)
+const src = photo && Math.max(pw, ph) <= 80 ? photo[0].replace('/stickers/', '/stickers/sm/') : photo?.[0];
 ---
 {photo ? (
-<img class={`sticker img-sticker is-${photo[1]} ${cls}`} src={photo[0]} alt="" aria-hidden="true" loading="lazy" style={`width:${pw}px;height:${ph}px;${style}`} />
+<img class={`sticker img-sticker is-${photo[1]} ${cls}`} src={src} width={pw} height={ph} alt="" aria-hidden="true" loading="lazy" decoding="async" style={`width:${pw}px;height:${ph}px;${style}`} />
 ) : (
 <svg class={`sticker ${cls}`} style={`width:${size}px;height:${size}px;${style}`} viewBox="-4 -4 108 108" aria-hidden="true">
   <path d={s.d} fill="#000" opacity=".18" transform="translate(4 6)" stroke="#000" stroke-width="12" stroke-linejoin="round" />

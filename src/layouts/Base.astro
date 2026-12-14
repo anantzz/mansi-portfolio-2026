@@ -95,6 +95,12 @@ const ogImage = new URL(image, Astro.site);
       setTimeout(() => cube.classList.add('open'), 1500);
       stage.addEventListener('click', () => cube.classList.toggle('open'));
     }
+    // banners start once fonts have loaded (8s fallback for very slow connections)
+    const ready = () => document.documentElement.classList.add('fonts-ready');
+    (document.fonts?.ready ?? Promise.resolve()).then(ready); setTimeout(ready, 8000);
+    // banners only animate while on screen
+    const tio = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('off', !e.isIntersecting)));
+    document.querySelectorAll('.ticker').forEach((t) => tio.observe(t));
     // stickers spin when clicked
     document.querySelectorAll('.sticker').forEach((st) => {
       st.addEventListener('click', (e) => { e.stopPropagation(); st.classList.remove('spin'); void st.getBoundingClientRect(); st.classList.add('spin'); });
