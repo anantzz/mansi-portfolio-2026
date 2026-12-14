@@ -16,6 +16,6 @@ const words = text.split(' ');
 <Tag class={`chunky ${cls}`} style={`color:${color};${size ? `font-size:${size};` : ''}`}>
   <span class="sr">{text}</span>
   {words.map((w, wi) => (
-    <><span class="cw" aria-hidden="true">{[...w].map((ch) => { const i = n++; return <span class="cl" style={`--i:${i};--r:${rot[i % 10]}deg;--y:${dy[i % 10] / 100}em`}>{ch}</span>; })}</span>{wi < words.length - 1 && <span class="csp" aria-hidden="true"> </span>}</>
+    <><span class="cw" aria-hidden="true">{[...w].map((ch) => { const i = n++; return <span class={ch === 'C' ? 'cl cl-c' : 'cl'} style={`--i:${i};--r:${rot[i % 10]}deg;--y:${dy[i % 10] / 100}em`}>{ch}</span>; })}</span>{wi < words.length - 1 && <span class="csp" aria-hidden="true"> </span>}</>
   ))}
 </Tag>

@@ -118,7 +118,7 @@ const person = {
               <h3><span class="navy-pill">Skills</span></h3>
               <ul class="skills"><li>Brand identity design</li><li>Logo &amp; packaging</li><li>Print &amp; editorial</li><li>Digital &amp; social media</li><li>Typography &amp; layout</li><li>Creative concepts</li><li>Visual communication</li><li>Art direction</li></ul>
               <h3 style="margin-top:18px"><span class="navy-pill">Tools</span></h3>
-              <div class="tools"><span title="Illustrator">Ai</span><span title="Photoshop">Ps</span><span title="InDesign">Id</span><span title="After Effects">Ae</span><span title="Canva">Ca</span></div>
+              <div class="tools">{[["Ai", "Illustrator"], ["Ps", "Photoshop"], ["Id", "InDesign"], ["Ae", "After Effects"], ["Ca", "Canva"]].map(([k, n]) => <span tabindex="0" aria-label={n} data-tip={n}>{k}</span>)}</div>
               <p class="sr">Illustrator, Photoshop, InDesign, After Effects, Canva.</p>
             </div>
           </div>
