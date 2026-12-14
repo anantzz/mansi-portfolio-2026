@@ -1,0 +1,9 @@
+---
+interface Props { style?: string; class?: string }
+const { style = '', class: cls = '' } = Astro.props;
+---
+<svg class={`clip ${cls}`} style={style} viewBox="0 0 30 80" width="30" height="80" aria-hidden="true">
+  <path d="M8 60 V14 a7 7 0 0 1 14 0 V66 a10 10 0 0 1 -20 0 V22" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="4" stroke-linecap="round" transform="translate(2 3)" />
+  <path d="M8 60 V14 a7 7 0 0 1 14 0 V66 a10 10 0 0 1 -20 0 V22" fill="none" stroke="#b9c1c6" stroke-width="3.5" stroke-linecap="round" />
+  <path d="M8 60 V14 a7 7 0 0 1 14 0" fill="none" stroke="#eef2f4" stroke-width="1.2" stroke-linecap="round" />
+</svg>

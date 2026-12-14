@@ -1,0 +1,42 @@
+---
+// Navy marquee of every client logo, all recoloured to one cream tone and balanced to the same visual weight.
+interface Logo { name: string; src?: string; ratio?: number; boost?: number }
+const logos: Logo[] = [
+  { name: 'The South House', src: 'the-south-house', ratio: 2.66 },
+  { name: 'Surgeon For U', src: 'surgeon-for-u', ratio: 4.163 },
+  { name: 'Abhi Tiffins', src: 'abhi-tiffins', ratio: 0.846, boost: 1.15 },
+  { name: 'Maison Bien', src: 'maison-bien', ratio: 1.263, boost: 1.25 },
+  { name: 'Edition Living', src: 'edition-living', ratio: 1.503 },
+  { name: 'Procaf', src: 'procaf', ratio: 3.411 },
+  { name: 'Influmojo', src: 'influmojo', ratio: 1.505, boost: 1.1 },
+  { name: 'Style Space Design Studio', src: 'style-space', ratio: 3.538 },
+  { name: 'Griha', src: 'griha', ratio: 2.843 },
+  { name: 'BondVerse', src: 'bondverse', ratio: 1.941 },
+  { name: 'D’First Cafe', src: 'd-first-cafe', ratio: 1.001 },
+  { name: 'Dr. Lamya Kamal', src: 'lamya-kamal', ratio: 2.896 },
+  { name: 'Universal Impex', src: 'unyt', ratio: 1.015, boost: 1.15 },
+  { name: 'Anantha', src: 'anantha', ratio: 5.968 },
+];
+// Same optical size: every logo covers about the same area, capped at the band height.
+// Logos drawn in thin lines get a small boost so they read as heavy as the solid ones.
+const AREA = 5200, MAXH = 56;
+const size = (r: number, b = 1) => { const h = Math.min(MAXH * b, Math.sqrt(AREA / r) * b); return { w: Math.round(h * r), h: Math.round(h) }; };
+---
+<div class="ticker logo-ticker">
+  <p class="sr">Brands I’ve worked on: {logos.map((l) => l.name).join(', ')}</p>
+  <div class="track" aria-hidden="true">
+    {[0, 1, 2, 3].map(() => (
+      <div class="run">
+        {logos.map((l) => {
+          const s = l.ratio ? size(l.ratio, l.boost) : null;
+          return (<>
+            {l.src && s
+              ? <img class="logo" src={`/img/clients/${l.src}.png`} width={s.w} height={s.h} alt="" loading="lazy" />
+              : <span class="logo logo-text">{l.name}</span>}
+            <span class="sep">✦</span>
+          </>);
+        })}
+      </div>
+    ))}
+  </div>
+</div>

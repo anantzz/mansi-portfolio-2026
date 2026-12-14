@@ -10,4 +10,5 @@ images:
   - /img/pc1.webp
   - /img/pc0.webp
   - /img/pc2.webp
+hidden: true  # not in the résumé
 ---

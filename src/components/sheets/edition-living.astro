@@ -1,0 +1,151 @@
+---
+// Sketch-sheet case study for Edition Living (picked up by src/pages/work/[slug].astro via the file name).
+import SketchSheet from '../sketch/SketchSheet.astro';
+import FinalMark from '../sketch/FinalMark.astro';
+import Palette from '../sketch/Palette.astro';
+import Lists from '../sketch/Lists.astro';
+const NAVY = '#0b1a2b';
+const SAND = '#dcc394';
+---
+<SketchSheet
+  name="EDITION LIVING"
+  kind="interior design studio"
+  place="Dubai"
+  brief={['The job: brand presentation layouts + visual assets.', 'Project imagery, typography & brand elements → one story.']}
+>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="el-mark" viewBox="75 200 750 492">
+      <rect x="75" y="200" width="108" height="492" />
+      <polygon points="302,200 463,200 382,350" />
+      <polygon points="215,448 308,392 308,504" />
+      <polygon points="302,692 463,692 382,542" />
+      <rect x="540" y="200" width="108" height="492" />
+      <circle cx="770" cy="643" r="55" />
+    </symbol>
+  </svg>
+
+  <!-- construction sketch -->
+      <figure class="sketch">
+        <svg viewBox="0 0 680 450" role="img" aria-label="Construction sketch: the Edition Living mark is built only from rectangles, triangles and a circle, all sitting between one top line and one baseline.">
+          <g fill="none" stroke="#8a6428" stroke-width="1.6" stroke-dasharray="6 7" opacity=".8">
+            <path d="M18 110 H 470" />
+            <path d="M18 380.6 H 470" />
+          </g>
+          <g fill="none" stroke="#1d2f63" stroke-width="3.2" stroke-linejoin="round" filter="url(#rough)">
+            <rect x="40" y="110" width="59.4" height="270.6" />
+            <rect x="295.8" y="110" width="59.4" height="270.6" />
+            <polygon points="164.9,110 253.4,110 208.9,192.5" />
+            <polygon points="117,246.4 168.2,215.6 168.2,277.2" />
+            <polygon points="164.9,380.6 253.4,380.6 208.9,298.1" />
+            <circle cx="422.3" cy="353.7" r="30.3" />
+          </g>
+
+          <g class="t" fill="#1d2f63">
+            <text x="256" y="44">rectangles</text>
+            <text x="44" y="440">triangles</text>
+            <text x="508" y="318">a circle</text>
+            <text x="490" y="210">just 3 basic</text>
+            <text x="490" y="238">shapes,</text>
+            <text x="490" y="266">nothing extra</text>
+          </g>
+          <g class="t s" fill="#8a6428">
+            <text x="478" y="116">top line</text>
+            <text x="478" y="387">baseline</text>
+          </g>
+
+          <g fill="none" stroke="#1d2f63" stroke-width="2.2" stroke-linecap="round" marker-end="url(#head)">
+            <path d="M252 36 C 160 36, 88 64, 72 104" />
+            <path d="M350 52 C 344 70, 334 88, 328 104" />
+            <path d="M150 428 C 190 424, 206 410, 208 392" />
+            <path d="M80 418 C 88 360, 112 310, 136 274" />
+            <path d="M504 310 C 486 312, 470 324, 460 338" />
+          </g>
+        </svg>
+      </figure>
+
+  <Palette
+    swatches={[
+      ['Midnight\nnavy', NAVY],
+      ['Sand', SAND],
+      ['Pale\nsand', '#efe4cc'],
+      ['Off-white', '#f7f3ea'],
+      ['can try a\nlinen texture', 'repeating-linear-gradient(-40deg,#cfb98c 0 3px,#efe4cc 3px 8px)'],
+    ]}
+    note="navy = depth, sand = warmth.\nfeels like a calm room."
+  />
+
+  <FinalMark caption="sand on midnight navy" bg={NAVY}>
+    <svg viewBox="0 0 900 640" role="img" aria-label="Final Edition Living mark in sand on midnight navy">
+      <use href="#el-mark" x="75" y="74" width="750" height="492" fill={SAND} />
+    </svg>
+  </FinalMark>
+
+  <!-- how it's built -->
+      <figure class="strip">
+        <svg viewBox="0 0 600 130" role="img" aria-label="Rectangle plus triangle plus circle equals the Edition Living mark: simple, structured, clear.">
+          <g fill="none" stroke="#1d2f63" stroke-width="3" stroke-linejoin="round" filter="url(#rough)">
+            <rect x="10" y="32" width="26" height="70" />
+            <polygon points="80,102 132,102 106,40" />
+            <circle cx="212" cy="70" r="28" />
+          </g>
+          <g class="t big" fill="#1d2f63">
+            <text x="45" y="84">+</text>
+            <text x="146" y="84">+</text>
+            <text x="254" y="84">=</text>
+          </g>
+          <use href="#el-mark" x="292" y="35" width="107" height="70" fill="#1d2f63" />
+          <g class="t" fill="#8a6428">
+            <text x="436" y="46">simple.</text>
+            <text x="436" y="80">structured.</text>
+            <text x="436" y="114">clear.</text>
+          </g>
+        </svg>
+      </figure>
+
+  <!-- presentation flow -->
+      <div class="deck side">
+        <h2 class="hh">Presentation flow ↓</h2>
+        <ol>
+          <li>
+            <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="2" y="2" width="116" height="76" fill={NAVY} /><use href="#el-mark" x="43" y="27" width="34" height="22" fill={SAND} /></svg>
+            <span>cover</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="2" y="2" width="116" height="76" fill="#fff" stroke="#1d2f63" stroke-width="2" /><path d="M14 20 h40 M14 36 h86 M14 46 h80 M14 56 h86 M14 66 h56" stroke="#1d2f63" stroke-width="3" stroke-linecap="round" /></svg>
+            <span>the studio</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="2" y="2" width="116" height="76" fill="#fff" stroke="#1d2f63" stroke-width="2" /><rect x="10" y="10" width="100" height="46" fill="url(#hatch)" stroke="#1d2f63" stroke-width="1.5" /><path d="M14 66 h50" stroke="#1d2f63" stroke-width="3" stroke-linecap="round" /></svg>
+            <span>projects</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="2" y="2" width="116" height="76" fill="#fff" stroke="#1d2f63" stroke-width="2" /><rect x="10" y="10" width="48" height="60" fill="url(#hatch)" stroke="#1d2f63" stroke-width="1.5" /><path d="M68 20 h40 M68 32 h34 M68 42 h38 M68 52 h28" stroke="#1d2f63" stroke-width="3" stroke-linecap="round" /></svg>
+            <span>details</span>
+          </li>
+        </ol>
+        <p class="tiny">let the imagery do the talking; type stays quiet.</p>
+      </div>
+
+  <Lists
+    says={['Built from basic geometric shapes', 'Simple, structured & clear', 'Calm enough for an interior studio']}
+    tellTitle="What the deck should tell?"
+    tell={["The studio's projects come first", 'Typography that stays calm', 'Same brand elements on every page', 'One cohesive visual story']}
+  />
+
+  <Fragment slot="after">
+  <div class="inuse">
+    <figure class="on-dark" style={`background:${NAVY}`}>
+      <svg viewBox="0 0 900 640" role="img" aria-label="Mark in sand on navy"><use href="#el-mark" x="75" y="74" width="750" height="492" fill={SAND} /></svg>
+      <figcaption>on midnight navy</figcaption>
+    </figure>
+    <figure style={`background:${SAND}`}>
+      <svg viewBox="0 0 900 640" role="img" aria-label="Mark in navy on sand"><use href="#el-mark" x="75" y="74" width="750" height="492" fill={NAVY} /></svg>
+      <figcaption>on sand</figcaption>
+    </figure>
+    <figure style="background:#f7f3ea">
+      <svg viewBox="0 0 900 640" role="img" aria-label="Mark in navy on off-white"><use href="#el-mark" x="75" y="74" width="750" height="492" fill={NAVY} /></svg>
+      <figcaption>on off-white</figcaption>
+    </figure>
+  </div>
+  </Fragment>
+</SketchSheet>

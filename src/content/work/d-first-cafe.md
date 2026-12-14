@@ -8,4 +8,5 @@ fit: cover
 ratio: "1/1"
 images:
   - /img/dfirst.webp
+hidden: true  # not in the résumé
 ---

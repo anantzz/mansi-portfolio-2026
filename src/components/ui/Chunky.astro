@@ -1,0 +1,21 @@
+---
+// Chunky wobbly display text: each letter tilted a little, thick white outline, drop shadow.
+interface Props { text: string; tag?: string; color?: string; size?: string; class?: string; outline?: string }
+const { text, tag = 'span', color = 'var(--blue)', size, class: cls = '', outline = '#fff' } = Astro.props;
+const Tag = tag as any;
+const rot = [-6, 4, -3, 5, -4, 3, -5, 2, 6, -2];
+const dy = [-3, 2, -1, 3, -2, 1, -3, 2, 0, -1];
+const r = 0.09; // outline radius in em
+const shadow = Array.from({ length: 16 }, (_, i) => {
+  const a = (i / 16) * Math.PI * 2;
+  return `${(Math.cos(a) * r).toFixed(3)}em ${(Math.sin(a) * r).toFixed(3)}em 0 ${outline}`;
+}).join(',');
+let n = 0;
+const words = text.split(' ');
+---
+<Tag class={`chunky ${cls}`} style={`color:${color};${size ? `font-size:${size};` : ''}`}>
+  <span class="sr">{text}</span>
+  {words.map((w, wi) => (
+    <><span class="cw" aria-hidden="true">{[...w].map((ch) => { const i = n++; return <span class="cl" style={`--i:${i};--r:${rot[i % 10]}deg;--y:${dy[i % 10] / 100}em`}>{ch}</span>; })}</span>{wi < words.length - 1 && <span class="csp" aria-hidden="true"> </span>}</>
+  ))}
+</Tag>

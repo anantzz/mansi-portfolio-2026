@@ -1,0 +1,19 @@
+---
+// Starburst sticker with a word on it.
+interface Props { text?: string; fill?: string; ring?: string; ink?: string; points?: number; style?: string; class?: string; size?: number }
+const { text = '', fill = '#4b3aa8', ring = '#ffe14a', ink = '#fff', points = 12, style = '', class: cls = '', size = 160 } = Astro.props;
+const pts = Array.from({ length: points * 2 }, (_, i) => {
+  const a = (i / (points * 2)) * Math.PI * 2 - Math.PI / 2;
+  const rr = i % 2 ? 34 : 50 - (i % 4 === 0 ? 0 : 4);
+  return `${(50 + Math.cos(a) * rr).toFixed(1)},${(50 + Math.sin(a) * rr).toFixed(1)}`;
+}).join(' ');
+const inner = pts.split(' ').map((p) => { const [x, y] = p.split(',').map(Number); return `${(50 + (x - 50) * 0.8).toFixed(1)},${(50 + (y - 50) * 0.8).toFixed(1)}`; }).join(' ');
+---
+<div class={`burst ${cls}`} style={`width:${size}px;height:${size}px;${style}`} aria-hidden={text ? undefined : 'true'}>
+  <svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">
+    <polygon points={pts} fill={ring} transform="translate(2.5 3)" opacity=".35" style="fill:#000" />
+    <polygon points={pts} fill={ring} />
+    <polygon points={inner} fill={fill} />
+  </svg>
+  {text && <span style={`color:${ink}`}>{text}</span>}
+</div>

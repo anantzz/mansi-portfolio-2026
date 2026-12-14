@@ -1,0 +1,108 @@
+---
+// Sketch-sheet case study for The South House.
+import SketchSheet from '../sketch/SketchSheet.astro';
+import FinalMark from '../sketch/FinalMark.astro';
+import Palette from '../sketch/Palette.astro';
+import Lists from '../sketch/Lists.astro';
+const MAROON = '#550222';
+const CREAM = '#ede1d5';
+---
+<SketchSheet
+  name="THE SOUTH HOUSE"
+  kind="South Indian restaurant"
+  place="Hyderabad"
+  brief={['The job: visual identity for a South Indian restaurant.', 'Logo + collaterals: packaging, menus & visiting cards.']}
+>
+  <!-- monogram breakdown -->
+  <figure class="sketch">
+    <svg viewBox="0 0 680 450" role="img" aria-label="Sketch of The South House monogram: the letters T, S and H woven into one mark, with two small diamond details.">
+      <rect x="60" y="60" width="340" height="340" fill={CREAM} />
+      <image href="/img/tsh-mark.webp" x="60" y="60" width="340" height="340" />
+      <rect x="180" y="46" width="100" height="26" fill="rgba(242,182,50,.65)" transform="rotate(-4 230 59)" />
+      <ellipse cx="155" cy="196" rx="20" ry="20" fill="none" stroke="#8a6428" stroke-width="2.4" filter="url(#rough)" />
+      <ellipse cx="296" cy="263" rx="20" ry="20" fill="none" stroke="#8a6428" stroke-width="2.4" filter="url(#rough)" />
+
+      <g class="t" fill="#1d2f63">
+        <text x="40" y="36">the T</text>
+        <text x="460" y="110">the H</text>
+        <text x="460" y="200">3 letters,</text>
+        <text x="460" y="228">1 monogram</text>
+        <text x="440" y="440">the S runs through it all</text>
+      </g>
+      <text class="t" x="470" y="320" fill="#8a6428">diamond details</text>
+
+      <g fill="none" stroke="#1d2f63" stroke-width="2.2" stroke-linecap="round" marker-end="url(#head)">
+        <path d="M108 44 C 150 50, 186 70, 196 100" />
+        <path d="M456 104 C 380 96, 300 110, 268 134" />
+        <path d="M480 416 C 430 380, 380 340, 332 300" />
+      </g>
+      <g fill="none" stroke="#8a6428" stroke-width="2" stroke-linecap="round" marker-end="url(#head-b)">
+        <path d="M466 310 C 400 290, 340 276, 320 268" />
+        <path d="M480 300 C 420 200, 260 170, 178 192" />
+      </g>
+    </svg>
+  </figure>
+
+  <Palette
+    swatches={[
+      ['Deep\nmaroon', MAROON],
+      ['Wine\n(menu)', '#4d0d1a'],
+      ['Cream', CREAM],
+      ['Peach\n(menu text)', '#eed0b8'],
+      ['Gold\n(menu notes)', '#f2c14e'],
+    ]}
+    note="maroon + cream = warm,\nrooted & traditional."
+  />
+
+  <FinalMark caption="monogram + serif wordmark" bg={CREAM} ratio="900/506" pad="0">
+    <img src="/img/tsh0.webp" alt="The South House logo: monogram with serif wordmark in maroon on cream" />
+  </FinalMark>
+
+  <!-- how it's built -->
+  <figure class="strip">
+    <svg viewBox="0 0 600 130" role="img" aria-label="T plus S plus H equals The South House monogram.">
+      <g class="t big" fill="#1d2f63">
+        <text x="6" y="84">T</text>
+        <text x="40" y="84">+</text>
+        <text x="80" y="84">S</text>
+        <text x="114" y="84">+</text>
+        <text x="154" y="84">H</text>
+        <text x="196" y="84">=</text>
+      </g>
+      <rect x="240" y="12" width="106" height="106" fill={CREAM} />
+      <image href="/img/tsh-mark.webp" x="240" y="12" width="106" height="106" />
+      <g class="t" fill="#8a6428">
+        <text x="380" y="46">woven,</text>
+        <text x="380" y="80">not stacked.</text>
+        <text x="380" y="114">one clear mark.</text>
+      </g>
+    </svg>
+  </figure>
+
+  <div class="side">
+    <h2 class="hh">Where it lives ↓</h2>
+    <ul>
+      <li>The menu board</li>
+      <li>Visiting cards</li>
+      <li>Packaging</li>
+    </ul>
+    <p class="tiny">the monogram repeats as a border on the menu.</p>
+  </div>
+
+  <Lists
+    says={['T, S & H woven into one monogram', 'Maroon & cream, warm and rooted', 'A classic serif wordmark beside it']}
+    tellTitle="What it needed to cover?"
+    tell={['The logo', 'Menus', 'Visiting cards', 'Packaging']}
+  />
+
+  <div class="photos wide" slot="after">
+    <figure>
+      <img src="/img/tsh1.webp" alt="The South House menu in maroon with cream type and a paisley background" loading="lazy" />
+      <figcaption>the menu</figcaption>
+    </figure>
+    <figure>
+      <img src="/img/tsh2.webp" alt="The South House visiting card, front and back, in maroon" loading="lazy" />
+      <figcaption>visiting card, front &amp; back</figcaption>
+    </figure>
+  </div>
+</SketchSheet>

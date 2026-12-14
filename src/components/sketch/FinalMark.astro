@@ -1,0 +1,23 @@
+---
+// "← Final Mark" block: a tile holding the finished logo, with the big hand-drawn arrow.
+interface Props {
+  caption: string;     // small note under "Final Mark"
+  bg?: string;         // tile background
+  ratio?: string;      // tile aspect ratio, e.g. "16/9"
+  pad?: string;        // tile padding, e.g. "0" for a full-bleed photo
+}
+const { caption, bg = '#fff', ratio = '9/6.4', pad } = Astro.props;
+const style = `background:${bg};aspect-ratio:${ratio};${pad !== undefined ? `padding:${pad};` : ''}`;
+---
+<div class="final">
+  <div class="tile" style={style}><slot /></div>
+  <div class="final-note">
+    <svg class="big-arrow" viewBox="0 0 120 50" aria-hidden="true">
+      <path d="M114 26 C 90 23, 50 28, 22 25" fill="none" stroke="#1d2f63" stroke-width="7" stroke-linecap="round" />
+      <path d="M34 8 L10 25 L34 42 Z" fill="#1d2f63" filter="url(#rough)" />
+    </svg>
+    <p class="hh">Final<br />Mark</p>
+    <svg class="dbl" viewBox="0 0 120 16" aria-hidden="true"><path d="M4 5 C 40 2, 80 8, 116 4 M10 13 C 44 10, 78 14, 110 11" fill="none" stroke="#1d2f63" stroke-width="2" stroke-linecap="round" /></svg>
+    <p class="tiny">{caption}</p>
+  </div>
+</div>

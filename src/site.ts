@@ -4,9 +4,9 @@ export const SITE = {
   url: 'https://mansi-priya.vercel.app',
   name: 'Mansi Priya',
   role: 'Brand identity & packaging designer',
-  location: 'India',
+  location: 'Bengaluru',
   description:
-    "Mansi Priya is a brand identity and packaging designer in India, making logos, packaging, menus, stationery and social design for founders and small businesses.",
+    "Mansi Priya is a brand identity and packaging designer in Bengaluru, India, making logos, packaging, menus, stationery and social design for founders and small businesses.",
   email: 'mansi.ephemeral@gmail.com',
   instagram: 'https://www.instagram.com/brandsxomansi/',
   behance: 'https://www.behance.net/mansipriya1',

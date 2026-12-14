@@ -1,0 +1,15 @@
+---
+// The two closing lists at the bottom of a sheet.
+interface Props { saysTitle?: string; says: string[]; tellTitle: string; tell: string[] }
+const { saysTitle = 'What the mark says :-', says, tellTitle, tell } = Astro.props;
+---
+<div class="lists">
+  <div class="says">
+    <h2 class="hh"><span class="fat-arrow" aria-hidden="true">➜</span> {saysTitle}</h2>
+    <ul>{says.map((s) => <li>{s}</li>)}</ul>
+  </div>
+  <div class="tell">
+    <h2 class="hh"><span class="fat-arrow" aria-hidden="true">➜</span> {tellTitle}</h2>
+    <ul>{tell.map((s) => <li>{s}</li>)}</ul>
+  </div>
+</div>

@@ -11,4 +11,5 @@ images:
   - /img/bv0.webp
   - /img/bv2.webp
   - /img/bv3.webp
+hidden: true  # not in the résumé
 ---

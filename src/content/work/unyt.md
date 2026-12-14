@@ -11,4 +11,5 @@ images:
   - /img/unytl.webp
   - /img/unyt2.webp
   - /img/unyt3.webp
+hidden: true  # not in the résumé
 ---

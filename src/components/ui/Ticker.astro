@@ -1,0 +1,17 @@
+---
+// Navy marquee band: highlighted phrases and stickers, scrolling forever (paused for reduced motion).
+import Sticker, { type StickerKind } from './Sticker.astro';
+interface Props { items: string[]; reverse?: boolean; stickers?: StickerKind[] }
+const { items, reverse = false, stickers = ['heart', 'star', 'flower', 'splat', 'smile'] } = Astro.props;
+const kinds = stickers;
+---
+<div class={`ticker ${reverse ? 'rev' : ''}`}>
+  <p class="sr">{items.join(' · ')}</p>
+  <div class="track" aria-hidden="true">
+    {[0, 1, 2, 3].map(() => (
+      <div class="run">
+        {items.map((t, i) => (<><span class="hl">{t}</span><Sticker kind={kinds[i % kinds.length]} size={46} /></>))}
+      </div>
+    ))}
+  </div>
+</div>

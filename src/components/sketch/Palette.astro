@@ -1,0 +1,14 @@
+---
+// Hand-drawn colour palette. Each swatch: [label, css background]; use <br> in labels via "\n".
+interface Props { swatches: [string, string][]; note?: string }
+const { swatches, note } = Astro.props;
+---
+<div class="palette">
+  <h2 class="hh">Colour Palette</h2>
+  <ul>
+    {swatches.map(([label, bg]) => (
+      <li><span set:html={label.replace(/&/g, '&amp;').replace(/\n/g, '<br />') + ' →'} /><i style={`background:${bg}`}></i></li>
+    ))}
+  </ul>
+  {note && <p class="tiny" set:html={note.replace(/&/g, '&amp;').replace(/\n/g, '<br />')} />}
+</div>

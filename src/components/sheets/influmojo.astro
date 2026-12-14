@@ -1,0 +1,117 @@
+---
+// Sketch-sheet case study for Influmojo.
+import SketchSheet from '../sketch/SketchSheet.astro';
+import FinalMark from '../sketch/FinalMark.astro';
+import Palette from '../sketch/Palette.astro';
+import Lists from '../sketch/Lists.astro';
+const ORANGE = '#e56936';
+const CREAM = '#fef8e6';
+---
+<SketchSheet
+  name="INFLUMOJO"
+  kind="influencer marketing platform"
+  brief={['The job: logo + brand identity for an influencer marketing platform.', 'Visual direction + supporting brand assets.']}
+>
+  <!-- mark breakdown -->
+  <figure class="sketch">
+    <svg viewBox="0 0 680 450" role="img" aria-label="Sketch of the Influmojo mark: a lowercase i and m joined into one rounded mark, with a sparkle-shaped cut where they meet.">
+      <svg x="40" y="60" width="363" height="330" viewBox="280 160 330 300">
+        <rect x="280" y="160" width="330" height="300" fill={ORANGE} />
+        <image href="/img/inf0.webp" x="0" y="0" width="900" height="884" />
+      </svg>
+      <rect x="170" y="46" width="100" height="26" fill="rgba(242,182,50,.7)" transform="rotate(-3 220 59)" />
+
+      <g class="t" fill="#1d2f63">
+        <text x="40" y="36">an i</text>
+        <text x="300" y="36">+ an m</text>
+        <text x="450" y="150">round, friendly</text>
+        <text x="450" y="178">letters</text>
+        <text x="40" y="440">a sparkle cut where the i & m meet</text>
+      </g>
+      <g class="t" fill="#8a6428">
+        <text x="450" y="270">bold enough to</text>
+        <text x="450" y="298">work small</text>
+      </g>
+
+      <g fill="none" stroke="#1d2f63" stroke-width="2.2" stroke-linecap="round" marker-end="url(#head)">
+        <path d="M70 44 C 84 54, 94 62, 98 72" />
+        <path d="M330 44 C 316 80, 300 110, 292 134" />
+        <path d="M446 158 C 420 160, 390 170, 372 184" />
+        <path d="M200 418 C 210 380, 214 350, 216 322" />
+      </g>
+    </svg>
+  </figure>
+
+  <Palette
+    swatches={[
+      ['Mojo\norange', ORANGE],
+      ['Cream', CREAM],
+      ['Deep\nblue', '#264d6b'],
+      ['Sunny\nyellow', '#fbcf48'],
+      ['Sky\nblue', '#afdbf1'],
+      ['Green', '#236d4b'],
+    ]}
+    note="orange leads,\nthe rest play along."
+  />
+
+  <FinalMark caption="mark + rounded wordmark" bg={ORANGE} ratio="900/884" pad="0">
+    <img src="/img/inf0.webp" alt="Influmojo logo: im mark above the influmojo wordmark in cream on orange" />
+  </FinalMark>
+
+  <!-- how it's built -->
+  <figure class="strip">
+    <svg viewBox="0 0 600 130" role="img" aria-label="i plus m equals the Influmojo mark.">
+      <g class="t big" fill="#1d2f63">
+        <text x="10" y="84">i</text>
+        <text x="40" y="84">+</text>
+        <text x="84" y="84">m</text>
+        <text x="136" y="84">=</text>
+      </g>
+      <svg x="180" y="10" width="121" height="110" viewBox="280 160 330 300">
+        <rect x="280" y="160" width="330" height="300" fill={ORANGE} />
+        <image href="/img/inf0.webp" x="0" y="0" width="900" height="884" />
+      </svg>
+      <g class="t" fill="#8a6428">
+        <text x="330" y="50">two letters,</text>
+        <text x="330" y="84">one friendly mark.</text>
+        <text x="330" y="118">works in a circle too.</text>
+      </g>
+    </svg>
+  </figure>
+
+  <div class="side">
+    <h2 class="hh">Brand guideline ↓</h2>
+    <ul>
+      <li>Overview &amp; core values</li>
+      <li>Logo usage &amp; guidelines</li>
+      <li>Typography</li>
+      <li>Colour usage</li>
+      <li>Applications</li>
+    </ul>
+  </div>
+
+  <Lists
+    says={['i + m in one friendly mark', 'Bright, energetic orange', 'Works on any colour, even in a circle']}
+    tellTitle="What it needed to cover?"
+    tell={['The logo', 'Brand identity & visual direction', 'Supporting brand assets', 'A full brand guideline']}
+  />
+
+  <div class="photos wide" slot="after">
+    <figure>
+      <img src="/img/inf1.webp" alt="Influmojo brand guideline cover" loading="lazy" />
+      <figcaption>guideline cover</figcaption>
+    </figure>
+    <figure>
+      <img src="/img/inf2.webp" alt="Influmojo guideline page: overview and core values" loading="lazy" />
+      <figcaption>overview &amp; core values</figcaption>
+    </figure>
+    <figure>
+      <img src="/img/inf3.webp" alt="Influmojo guideline page: primary logo on coloured backgrounds" loading="lazy" />
+      <figcaption>primary logo</figcaption>
+    </figure>
+    <figure>
+      <img src="/img/inf4.webp" alt="Influmojo guideline page: logo guidelines on monochrome backgrounds" loading="lazy" />
+      <figcaption>logo guidelines</figcaption>
+    </figure>
+  </div>
+</SketchSheet>

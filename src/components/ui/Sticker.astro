@@ -1,0 +1,44 @@
+---
+// Original sticker characters with a white die-cut edge.
+export type StickerKind = 'heart' | 'flower' | 'star' | 'splat' | 'smile' | 'frog' | 'skeleton' | 'breakdown' | 'braincat' | 'laptop' | 'bubbles' | 'cries' | 'banana' | 'chick' | 'web' | 'designer' | 'idesign';
+interface Props { kind?: StickerKind; size?: number; style?: string; class?: string }
+const { kind = 'heart', size = 80, style = '', class: cls = '' } = Astro.props;
+const ink = '#1f2170';
+const shapes: Record<string, { fill: string; d: string }> = {
+  heart: { fill: '#f26d7d', d: 'M50 88 C 22 68, 6 50, 10 31 C 14 13, 38 9, 50 27 C 62 9, 86 13, 90 31 C 94 50, 78 68, 50 88Z' },
+  star: { fill: '#ffd23f', d: 'M50 6 L62 36 L94 38 L69 58 L78 90 L50 72 L22 90 L31 58 L6 38 L38 36Z' },
+  smile: { fill: '#ff9a3c', d: 'M50 8 A42 42 0 1 1 49.9 8Z' },
+  splat: { fill: '#5ec8f0', d: 'M44 6 H56 V36 L78 14 L86 22 L64 44 H94 V56 H64 L86 78 L78 86 L56 64 V94 H44 V64 L22 86 L14 78 L36 56 H6 V44 H36 L14 22 L22 14 L44 36Z' },
+  flower: { fill: '#4cb85c', d: 'M50 10 C 62 10, 64 26, 58 34 C 68 26, 84 30, 86 42 C 88 54, 72 58, 64 54 C 74 62, 72 80, 60 84 C 50 88, 44 74, 46 64 C 40 74, 24 80, 16 70 C 8 60, 20 48, 30 48 C 18 44, 12 28, 22 20 C 32 12, 42 22, 44 32 C 40 22, 40 10, 50 10Z' },
+};
+const s = shapes[kind];
+// These kinds are Mansi's own sticker images instead of drawn characters.
+// [src, class name, width/height ratio]; non-square ones keep the same area as a square of `size`.
+const photos: Record<string, [string, string, number]> = {
+  heart: ['/img/stickers/buttercup.png', 'buttercup', 1],
+  star: ['/img/stickers/disco.png', 'disco', 1], smile: ['/img/stickers/panic.png', 'panic', 1],
+  flower: ['/img/stickers/tulips.png', 'tulips', 1], splat: ['/img/stickers/cat2.png', 'cat', 1],
+  frog: ['/img/stickers/frog.png', 'frog', 350 / 360], skeleton: ['/img/stickers/skeleton.png', 'skeleton', 300 / 363],
+  breakdown: ['/img/stickers/breakdown.png', 'breakdown', 342 / 274], braincat: ['/img/stickers/braincat.png', 'braincat', 410 / 353],
+  laptop: ['/img/stickers/laptop.png', 'laptop', 358 / 199], bubbles: ['/img/stickers/bubbles.png', 'bubbles', 353 / 362],
+  cries: ['/img/stickers/cries.png', 'cries', 363 / 109], banana: ['/img/stickers/banana.png', 'banana', 201 / 328],
+  chick: ['/img/stickers/chick.png', 'chick', 425 / 398], web: ['/img/stickers/web.png', 'web', 291 / 296],
+  designer: ['/img/stickers/designer.png', 'designer', 337 / 121], idesign: ['/img/stickers/idesign.png', 'idesign', 255 / 161],
+};
+const photo = photos[kind];
+const k = photo ? Math.sqrt(Math.min(photo[2], 2.4)) : 1;
+const pw = Math.round(size * k), ph = photo ? Math.round(pw / photo[2]) : size;
+---
+{photo ? (
+<img class={`sticker img-sticker is-${photo[1]} ${cls}`} src={photo[0]} alt="" aria-hidden="true" loading="lazy" style={`width:${pw}px;height:${ph}px;${style}`} />
+) : (
+<svg class={`sticker ${cls}`} style={`width:${size}px;height:${size}px;${style}`} viewBox="-4 -4 108 108" aria-hidden="true">
+  <path d={s.d} fill="#000" opacity=".18" transform="translate(4 6)" stroke="#000" stroke-width="12" stroke-linejoin="round" />
+  <path d={s.d} fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round" />
+  <path d={s.d} fill={s.fill} />
+  <ellipse cx="40" cy="48" rx="5" ry="7" fill={ink} /><ellipse cx="60" cy="48" rx="5" ry="7" fill={ink} />
+  <circle cx="41.5" cy="45.5" r="1.8" fill="#fff" /><circle cx="61.5" cy="45.5" r="1.8" fill="#fff" />
+  <path d="M42 60 Q 50 67 58 60" fill="none" stroke={ink} stroke-width="3.2" stroke-linecap="round" />
+  {kind === 'heart' && <ellipse cx="30" cy="58" rx="5" ry="3" fill="#fff" opacity=".45" />}
+</svg>
+)}

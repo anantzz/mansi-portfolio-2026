@@ -8,4 +8,5 @@ fit: contain
 ratio: "3/1"
 images:
   - /img/anantha.webp
+hidden: true  # not in the résumé
 ---

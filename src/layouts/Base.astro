@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import Chunky from '../components/ui/Chunky.astro';
+import Sticker from '../components/ui/Sticker.astro';
+import Ticker from '../components/ui/Ticker.astro';
 import { SITE } from '../site';
 
 interface Props {
@@ -7,7 +10,7 @@ interface Props {
   description?: string;
   image?: string;
 }
-const { title, description = SITE.description, image = '/img/me.webp' } = Astro.props;
+const { title, description = SITE.description, image = '/og.jpg' } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.role}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
@@ -26,38 +29,82 @@ const ogImage = new URL(image, Astro.site);
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
+  {image === '/og.jpg' && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
+  <meta property="og:image:alt" content={`${SITE.name}, ${SITE.role}`} />
+  <meta name="twitter:image" content={ogImage} />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Caveat:wght@600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <script is:inline>document.documentElement.classList.add("js")</script>
   <slot name="head" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="wrap">
     <header class="nav">
-      <a href="/">{SITE.name}</a>
+      <a class="home" href="/"><span>Mansi</span> Priya</a>
       <nav aria-label="Main">
         <a href="/#work">Work</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#contact">Contact</a>
       </nav>
     </header>
   </div>
   <main id="main"><slot /></main>
-  <div class="contact" id="contact">
-    <h2>Got a half-formed idea?</h2>
-    <p>{SITE.availability}</p>
-    <div class="ctas">
-      {SITE.email && <a class="btn" href={`mailto:${SITE.email}`}>Email me</a>}
-      <a class={SITE.email ? 'btn alt' : 'btn'} href={SITE.instagram} target="_blank" rel="noopener">Message on Instagram</a>
-      {SITE.resume && <a class="btn alt" href={SITE.resume} target="_blank" rel="noopener">Download résumé</a>}
+  <div class="wrap" id="contact">
+    <div class="ship" data-reveal="up" style="--rest:rotate(-1deg)">
+      <span class="tape" style="left:40px;transform:rotate(-6deg)"></span><span class="tape" style="right:40px;transform:rotate(5deg)"></span>
+      <Sticker kind="designer" size={70} style="right:-50px;top:-24px;transform:rotate(8deg)" />
+      <div class="row">
+        <div class="cell"><p class="k">Ship to</p><p class="v">Your inbox</p></div>
+        <div class="cell"><p class="k">From</p><p class="v">{SITE.name}, {SITE.location}</p></div>
+      </div>
+      <div class="big">
+        <Chunky tag="h2" text="Got an idea?" color="var(--indigo)" />
+        <p>{SITE.availability}</p>
+      </div>
+      <div class="ctas">
+        {SITE.email && <a class="btn" href={`mailto:${SITE.email}`}>Email me</a>}
+        <a class="btn pink" href={SITE.instagram} target="_blank" rel="noopener">Instagram</a>
+        {SITE.resume && <a class="btn navy" href={SITE.resume} target="_blank" rel="noopener">Résumé</a>}
+      </div>
+      <div class="barcode">
+        <i aria-hidden="true"></i>
+        {SITE.email && <a href={`mailto:${SITE.email}`}>{SITE.email}</a>}
+        <a href={SITE.behance} target="_blank" rel="noopener">Behance</a>
+        {SITE.linkedin && <a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a>}
+      </div>
     </div>
-    <p class="elsewhere">
-      {SITE.email && <a href={`mailto:${SITE.email}`}>{SITE.email}</a>}
-      <a href={SITE.behance} target="_blank" rel="noopener">Behance</a>
-      {SITE.linkedin && <a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a>}
-      <a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a>
-    </p>
   </div>
-  <footer>© {new Date().getFullYear()} {SITE.name}</footer>
+  <script is:inline>
+  (() => {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // stagger children of [data-stagger]
+    document.querySelectorAll('[data-stagger]').forEach((g) => {
+      [...g.querySelectorAll('[data-reveal]')].forEach((el, i) => el.style.setProperty('--delay', i * 90 + 'ms'));
+    });
+    const els = document.querySelectorAll('[data-reveal]');
+    if (still || !('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('in')); document.querySelector('.cube')?.classList.add('open'); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { const t = e.target; t.classList.add('in'); io.unobserve(t); setTimeout(() => t.style.setProperty('--delay', '0ms'), 1400); } });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    els.forEach((el) => io.observe(el));
+    // the hero box opens itself, and toggles on click
+    const cube = document.querySelector('.cube');
+    const stage = document.querySelector('.stage');
+    if (cube && stage) {
+      setTimeout(() => cube.classList.add('open'), 1500);
+      stage.addEventListener('click', () => cube.classList.toggle('open'));
+    }
+    // stickers spin when clicked
+    document.querySelectorAll('.sticker').forEach((st) => {
+      st.addEventListener('click', (e) => { e.stopPropagation(); st.classList.remove('spin'); void st.getBoundingClientRect(); st.classList.add('spin'); });
+      st.addEventListener('animationend', (e) => { if (e.animationName === 'sticker-spin') st.classList.remove('spin'); });
+    });
+  })();
+  </script>
+  <footer>
+    <Ticker items={['Brand identity & packaging', 'One Olivia Rodrigo song at a time', 'Jerry’s human', 'Open for freelance']} reverse stickers={['smile', 'flower', 'star', 'breakdown']} />
+    <p class="copy">© {new Date().getFullYear()} {SITE.name}</p>
+  </footer>
 </body>
 </html>

@@ -1,0 +1,92 @@
+---
+// Sketch-sheet case study for Maison Bien.
+import SketchSheet from '../sketch/SketchSheet.astro';
+import FinalMark from '../sketch/FinalMark.astro';
+import Palette from '../sketch/Palette.astro';
+import Lists from '../sketch/Lists.astro';
+const NAVY = '#1a1550';
+---
+<SketchSheet
+  name="MAISON BIEN"
+  kind="bakery & cake studio"
+  place="Hyderabad"
+  brief={['The job: logo for a bakery & cake studio.', 'A visual identity that reflects its brand personality.']}
+>
+  <!-- mark breakdown, traced -->
+  <figure class="sketch">
+    <svg viewBox="0 0 680 450" role="img" aria-label="Line sketch of the Maison Bien mark: a cake stand drawn with a few straight lines, two layer lines and a single leaf on top.">
+      <g fill="none" stroke="#1d2f63" stroke-width="7" stroke-linecap="round" filter="url(#rough)">
+        <path d="M190 94 V 246" />
+        <path d="M190 132 H 386" />
+        <path d="M190 188 H 386" />
+        <path d="M78 250 H 482" />
+      </g>
+      <g transform="rotate(35 260 76)" fill="none" stroke="#1d2f63" stroke-width="3" filter="url(#rough)">
+        <ellipse cx="260" cy="76" rx="27" ry="13" />
+        <path d="M234 76 H 286" />
+      </g>
+
+      <g class="t" fill="#1d2f63">
+        <text x="330" y="44">a single leaf</text>
+        <text x="420" y="150">the layers</text>
+        <text x="500" y="310">the stand</text>
+        <text x="40" y="330">just a few straight lines,</text>
+        <text x="40" y="358">one even line weight</text>
+      </g>
+      <text class="t" x="40" y="420" fill="#8a6428">simple enough to read at any size</text>
+
+      <g fill="none" stroke="#1d2f63" stroke-width="2.2" stroke-linecap="round" marker-end="url(#head)">
+        <path d="M326 40 C 300 42, 286 52, 282 64" />
+        <path d="M416 142 C 404 140, 398 136, 394 134" />
+        <path d="M416 152 C 404 168, 400 180, 394 186" />
+        <path d="M496 302 C 480 290, 470 274, 466 258" />
+        <path d="M150 312 C 160 290, 176 270, 186 254" />
+      </g>
+    </svg>
+  </figure>
+
+  <Palette
+    swatches={[
+      ['Royal\nnavy', NAVY],
+      ['White', '#ffffff'],
+    ]}
+    note="just two colours.\ncrisp & classic."
+  />
+
+  <FinalMark caption="white on royal navy" bg={NAVY} ratio="1/1" pad="0">
+    <img src="/img/maison.webp" alt="Maison Bien Cake Studio logo in white on navy" />
+  </FinalMark>
+
+  <!-- how it's built -->
+  <figure class="strip">
+    <svg viewBox="0 0 600 130" role="img" aria-label="Thin line drawing plus a bold serif equals the Maison Bien logo.">
+      <g fill="none" stroke="#1d2f63" stroke-width="3" stroke-linecap="round" filter="url(#rough)">
+        <path d="M30 34 V 96 M30 50 H 84 M30 72 H 84 M8 98 H 104" />
+      </g>
+      <text class="t big" x="112" y="84" fill="#1d2f63">+</text>
+      <text x="150" y="92" fill="#1d2f63" style="font:700 64px/1 'Bodoni 72',Didot,'Playfair Display',Georgia,serif">Aa</text>
+      <text class="t big" x="246" y="84" fill="#1d2f63">=</text>
+      <rect x="286" y="10" width="110" height="110" fill={NAVY} />
+      <image href="/img/maison.webp" x="286" y="10" width="110" height="110" />
+      <g class="t" fill="#8a6428">
+        <text x="420" y="50">thin lines +</text>
+        <text x="420" y="84">a heavy serif.</text>
+        <text x="420" y="118">nice balance.</text>
+      </g>
+    </svg>
+  </figure>
+
+  <div class="side">
+    <h2 class="hh">Typography ↓</h2>
+    <ul>
+      <li>MAISON BIEN: a heavy, high-contrast serif</li>
+      <li>CAKE STUDIO: a light sans, kept small</li>
+    </ul>
+  </div>
+
+  <Lists
+    says={['A clean line drawing, nothing fussy', 'A bold, elegant serif', 'Navy & white, classic']}
+    tellTitle="What it needed to do?"
+    tell={['Say "cake studio" at a glance', "Show the brand's personality", 'Stay simple and readable']}
+  />
+</SketchSheet>

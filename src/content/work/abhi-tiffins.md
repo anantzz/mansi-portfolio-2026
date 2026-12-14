@@ -9,4 +9,5 @@ ratio: "1/1"
 images:
   - /img/abhi1.webp
   - /img/abhi2.webp
+hidden: true  # not in the résumé
 ---

@@ -1,77 +1,245 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Chunky from '../components/ui/Chunky.astro';
+import Sticker from '../components/ui/Sticker.astro';
+import Ticker from '../components/ui/Ticker.astro';
+import LogoTicker from '../components/ui/LogoTicker.astro';
 import { SITE } from '../site';
 
 const work = (await getCollection('work', (p) => !p.data.hidden)).sort((a, b) => a.data.order - b.data.order);
+// Square thumbnail per project for the box (falls back to the cover image).
+const thumbs: Record<string, string> = {
+  'the-south-house': '/img/tsh-mark.webp', 'style-space': '/img/ss-mark.webp', 'maison-bien': '/img/maison.webp',
+  'influmojo': '/img/inf0.webp', 'edition-living': '/img/edition-living.webp',
+};
+const kinds = ['laptop', 'splat', 'cries', 'chick', 'web'] as const;
+const tilts = ['-2deg', '1.5deg', '-1deg', '2deg', '-1.5deg', '1deg'];
+// Card name + subheading, as written on the résumé.
+const resume: Record<string, [string, string]> = {
+  'the-south-house': ['The South House', 'Restaurant branding · Hyderabad'],
+  'style-space': ['Style Space Design Studio', 'Brand identity · Hyderabad'],
+  'maison-bien': ['Maison Bien', 'Logo design · Hyderabad'],
+  'influmojo': ['Influmojo', 'Brand identity'],
+  'edition-living': ['Edition Living', 'Brand presentation · Dubai'],
+};
 
 const person = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: SITE.name,
-  jobTitle: SITE.role,
-  url: SITE.url,
+  '@context': 'https://schema.org', '@type': 'Person', name: SITE.name, jobTitle: SITE.role, url: SITE.url,
   sameAs: [SITE.instagram, SITE.behance, SITE.linkedin].filter(Boolean),
 };
 ---
 <Base>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(person)} />
+  <Ticker items={['Brand identity & packaging designer', 'Logos that mean something', 'Functioning entirely on caffeine', 'Jerry’s human', 'Based in ' + SITE.location]} stickers={['bubbles', 'laptop', 'chick', 'cries', 'web']} />
+
   <div class="wrap">
+    <!-- hero: the box -->
     <div class="hero">
-      <div>
-        <p class="eyebrow">{SITE.role}</p>
-        <h1>Brands that feel intentional, modern and real.</h1>
-        <p class="lede">I'm Mansi, a brand identity and packaging designer in {SITE.location}. I turn messy, half-formed ideas into brands people want to look at, use and remember.</p>
-        <a class="btn" href="#work">See the work</a><a class="btn alt" href="#contact">Start a project</a>
-      </div>
-      <div class="polaroid">
-        <span class="tape"></span>
-        <img src="/img/me.webp" width="600" height="800" alt="Mansi Priya smiling, hands in her hair, in a green garden" fetchpriority="high" />
-        <div class="cap hand">hi, I'm Mansi</div>
+      <h1 class="sr">Mansi Priya: unboxing my portfolio</h1>
+      <svg class="arch" viewBox="0 0 820 230" aria-hidden="true">
+        <defs>
+          <path id="arc" d="M10 222 Q 410 -40 810 222" />
+          <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="2.2" fill="#2d2f92" /></pattern>
+        </defs>
+        <text font-size="54" fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round"><textPath href="#arc" startOffset="50%" text-anchor="middle">UNBOXING MY PORTFOLIO</textPath></text>
+        <text font-size="54" fill="url(#dots)"><textPath href="#arc" startOffset="50%" text-anchor="middle">UNBOXING MY PORTFOLIO</textPath></text>
+      </svg>
+
+      <p class="corner tl"><span class="hl">Brand identity &amp;</span><br /><span class="hl">packaging designer</span></p>
+      <p class="corner tr"><span class="hl">Logo, packaging and</span><br /><span class="hl">everything in between</span></p>
+      <p class="corner bl"><span class="hl">Functioning entirely</span><br /><span class="hl">on caffeine</span></p>
+      <p class="corner br"><span class="hl">One Olivia Rodrigo</span><br /><span class="hl">song at a time</span></p>
+
+      <div class="stage" role="button" tabindex="0" aria-label="A cardboard box with Mansi’s photo inside. Click to open or close it.">
+        <div class="bubble" aria-hidden="true"></div>
+        <div class="box-shadow" aria-hidden="true"></div>
+        <Sticker kind="braincat" size={110} class="floaty" style="right:7%;top:44%" />
+        <Sticker kind="frog" size={128} class="floaty" style="left:4%;top:50%" />
+        <Sticker kind="flower" size={74} class="floaty" style="right:15%;top:24%" />
+        <Sticker kind="skeleton" size={78} class="floaty" style="left:20%;bottom:14%" />
+        <Sticker kind="star" size={70} class="floaty" style="right:24%;bottom:6%" />
+        <div class="cube" aria-hidden="true">
+          <div class="f ifloor"></div><div class="f iback"></div><div class="f ileft"></div><div class="f iright"></div>
+          <div class="pop photo-pop" style="--w:128px;--x:-225px;--y:-270px;--rot:-14deg;--dl:0.55s" aria-hidden="true"><img src="/img/pop/headphones.png" alt="" loading="lazy" /></div>
+          <div class="pop" style="--w:84px;--x:-105px;--y:-392px;--rot:-12deg;--dl:.7s" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="24" fill="#fff"/><rect x="10" y="10" width="80" height="80" rx="19" fill="#330000"/><text x="50" y="66" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="800" font-size="44" fill="#ff9a00">Ai</text></svg></div>
+          <div class="pop" style="--w:84px;--x:140px;--y:-395px;--rot:12deg;--dl:.8s" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="24" fill="#fff"/><rect x="10" y="10" width="80" height="80" rx="19" fill="#001e36"/><text x="50" y="66" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="800" font-size="44" fill="#31a8ff">Ps</text></svg></div>
+          <div class="pop photo-pop" style="--w:92px;--x:235px;--y:-250px;--rot:10deg;--dl:0.62s" aria-hidden="true"><img src="/img/pop/coffee.png" alt="" loading="lazy" /></div>
+          <div class="pop photo-pop" style="--w:74px;--x:300px;--y:-120px;--rot:18deg;--dl:0.9s" aria-hidden="true"><img src="/img/pop/can.png" alt="" loading="lazy" /></div>
+          <div class="pop photo-pop" style="--w:108px;--x:-355px;--y:-345px;--rot:-10deg;--dl:0.75s" aria-hidden="true"><img src="/img/pop/cat.png" alt="" loading="lazy" /></div>
+          <div class="pop photo-pop nb-pop" style="--w:170px;--x:-480px;--y:-150px;--rot:-8deg;--dl:0.85s" aria-hidden="true"><img src="/img/pop/notebook.png" alt="" loading="lazy" /></div>
+          <div class="peek"><div class="polaroid"><img src="/img/me.webp" width="600" height="800" alt="" fetchpriority="high" /><div class="cap">hi, I’m Mansi</div></div></div>
+          <div class="f back"></div>
+          <div class="f left"></div>
+          <div class="f right"><Sticker kind="smile" size={56} style="left:30px;top:120px;transform:rotate(-12deg)" /></div>
+          <div class="f front">
+            <span class="tape-v"></span>
+            <Sticker kind="heart" size={58} style="left:26px;top:40px;transform:rotate(-14deg)" />
+            <Sticker kind="banana" size={50} style="left:90px;top:132px;transform:rotate(10deg)" />
+            <div class="label"><b>MANSI PRIYA</b>Portfolio · {new Date().getFullYear()}<span class="bars"></span></div>
+          </div>
+          <div class="topplane"><div class="flap fb"><span class="tape-h"></span></div><div class="flap ff"><span class="tape-h"></span></div></div>
+        </div>
+        <button class="open-me" type="button" tabindex="-1" aria-hidden="true"><span>↑ click the box! ↑</span></button>
       </div>
     </div>
-
-    <section id="work">
-      <h2>Selected work</h2>
-      <p class="sub">Logos, packaging, menus, stationery and social design. Open any project to see the full set.</p>
-      <div class="board">
-        {work.map((p) => (
-          <a class="card" href={`/work/${p.id}/`}>
-            <div class="thumb" style={`background:${p.data.bg};--fit:${p.data.fit};--pad:${p.data.fit === 'cover' ? 0 : '8%'};--r:${p.data.ratio}`}>
-              <img src={p.data.images[0]} alt="" loading="lazy" />
-            </div>
-            <h3>{p.data.title}</h3>
-            <p>{p.data.services}</p>
-          </a>
-        ))}
-      </div>
-    </section>
-
-    <section id="about">
-      <div class="about">
-        <div>
-          <h2>Design first. Law school second. Cat mom always.</h2>
-          <p>I care about clean typography, thoughtful layout and design that actually communicates, not just looks pretty. I work in a minimal, modern style with a focus on clarity, emotion and purpose.</p>
-          <p>I'm balancing design with law school, which means I learn fast, experiment constantly and love working with founders, creatives and small businesses who care about good design.</p>
-        </div>
-        <div class="dir">
-          <span class="tape"></span>
-          <img src="/img/jerry.webp" width="506" height="900" alt="Jerry, a tabby and white cat, mid-nibble on a wrist" loading="lazy" />
-          <p class="hand">Jerry, Creative Director</p>
-          <small>Unofficial. Oversees all design work by sleeping on my laptop and demanding attention at critical moments. Known for chewing logo drafts.</small>
-        </div>
-      </div>
-    </section>
-
-    <section id="services">
-      <h2>What I make</h2>
-      <p class="sub">Whether you're starting from scratch or refreshing what you have.</p>
-      <div class="notes">
-        <div class="sn">Brand strategy<small>Finding what the brand stands for before drawing anything.</small></div>
-        <div class="sn">Identity & branding<small>Logos, color, type and guidelines that work together.</small></div>
-        <div class="sn">Logo design<small>Wordmarks and badges built to last.</small></div>
-        <div class="sn">Packaging design<small>Cups, boxes and labels people want to pick up.</small></div>
-      </div>
-    </section>
   </div>
+
+  <!-- about -->
+  <section id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-left">
+        <div class="phone" data-reveal="left" style="--rest:rotate(-4deg)">
+          <div class="screen"><img src="/img/me-about.jpg" width="750" height="1000" alt="Mansi Priya walking at night, smiling down, in a printed top and jeans" loading="lazy" /></div>
+          <div class="pad" aria-hidden="true"></div>
+          <Sticker kind="bubbles" size={84} style="left:-44px;top:40%" />
+          <Sticker kind="breakdown" size={78} style="right:-34px;top:-26px" />
+        </div>
+          <div class="polaroid jerry" data-reveal="drop" style="--rest:rotate(-6deg)">
+            <img src="/img/jerry.webp" width="506" height="900" alt="Jerry, a tabby and white cat, mid-nibble on a wrist" loading="lazy" style="aspect-ratio:3/4;object-position:50% 55%" />
+            <div class="cap">Jerry, Creative Director</div>
+          </div>
+        </div>
+        <div class="about-right">
+          <div class="about-card" data-reveal="up">
+            <Chunky tag="h2" text="ABOUT ME" color="#fff" />
+            <p>Hi, I’m Mansi. I taught myself design in law school and never looked back. Now I build brands people want to unbox: logos, packaging, typography and everything in between. Powered by caffeine, supervised by my cat Jerry.</p>
+            <p>I care about clean typography, thoughtful layout and design that actually communicates, not just looks pretty. I love working with founders, creatives and small businesses who care about good design.</p>
+            <p class="motto">Music, coffee, and design.</p>
+          </div>
+          <div class="cv" data-stagger>
+            <div data-reveal="up">
+              <h3><span class="navy-pill">Experience</span></h3>
+              <div class="job"><b>Graphic &amp; Brand Designer</b><span class="when">Ritu Matthew Agency · Dec 2025 – now</span><p>Social media creatives and campaigns, plus logos, packaging and brand identity.</p></div>
+              <div class="job"><b>Brand Designer</b><span class="when">BondVerse · Jan – Oct 2026</span><p>Logos, identities and packaging across healthcare, hospitality and interiors, plus print.</p></div>
+            </div>
+            <div data-reveal="up">
+              <h3><span class="navy-pill">Skills</span></h3>
+              <ul class="skills"><li>Brand identity design</li><li>Logo &amp; packaging</li><li>Print &amp; editorial</li><li>Digital &amp; social media</li><li>Typography &amp; layout</li><li>Creative concepts</li><li>Visual communication</li><li>Art direction</li></ul>
+              <h3 style="margin-top:18px"><span class="navy-pill">Tools</span></h3>
+              <div class="tools"><span title="Illustrator">Ai</span><span title="Photoshop">Ps</span><span title="InDesign">Id</span><span title="After Effects">Ae</span><span title="Canva">Ca</span></div>
+              <p class="sr">Illustrator, Photoshop, InDesign, After Effects, Canva.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Ticker items={['What’s in the box?', 'Brand identity', 'Packaging', 'Logo design', 'Typography & layout']} reverse stickers={['frog', 'skeleton', 'heart', 'banana', 'braincat']} />
+  <LogoTicker />
+
+  <!-- work: the open box -->
+  <section id="work">
+    <div class="wrap">
+      <div class="shead" data-reveal="up">
+        <span class="kicker"><span class="hl">open it up, have a look</span></span><br />
+        <Chunky tag="h2" text="SELECTED WORK" color="var(--indigo)" />
+      </div>
+      <div class="openbox" data-openbox>
+        <div class="flapx t" aria-hidden="true"></div><div class="flapx b" aria-hidden="true"></div>
+        <div class="flapx l" aria-hidden="true"></div><div class="flapx r" aria-hidden="true"></div>
+        <div class="seal" aria-hidden="true">
+          <span class="seal-tape"><span>FRAGILE · CREATIVE INSIDE · FRAGILE · CREATIVE INSIDE</span></span>
+          <span class="seal-label"><small>Contents</small>5 brands, packed with love<i>keep scrolling to unbox ↓</i></span>
+        </div>
+        <div class="inside">
+          {work.map((p, i) => (
+            <a class="pkg" href={`/work/${p.id}/`} style={`--rest:rotate(${tilts[i % tilts.length]});--delay:${i * 110}ms`}>
+              <div class="shot"><img src={thumbs[p.id] ?? p.data.images[0]} alt="" loading="lazy" /></div>
+              <span class="bub" aria-hidden="true"></span>
+              <span class="name">{resume[p.id]?.[0] ?? p.data.title}</span>
+              <span class="what"><span class="hl">{resume[p.id]?.[1] ?? p.data.services}</span></span>
+              <Sticker kind={kinds[i % kinds.length]} size={52} />
+            </a>
+          ))}
+          <div class="pkg soon" style={`--rest:rotate(${tilts[work.length % tilts.length]});--delay:${work.length * 110}ms`}>
+            <div class="shot">
+              <svg class="soon-box" viewBox="0 0 120 100" aria-hidden="true">
+                <path d="M14 40 60 24l46 16v42L60 98 14 82z" fill="#f0a540"/><path d="M60 56v42L14 82V40z" fill="#d4862a"/><path d="M14 40 60 56l46-16" fill="none" stroke="#b56d1c" stroke-width="2"/>
+                <path class="soon-lid-l" d="M14 40 60 56 44 70 0 52z" fill="#f7c46e"/><path class="soon-lid-r" d="M106 40 60 56l18 14 42-18z" fill="#f7c46e"/>
+                <path d="M60 56v42" stroke="#2d2f92" stroke-width="7"/>
+              </svg>
+              <span class="soon-dots" aria-hidden="true"><i>?</i><i>✦</i><i>?</i></span>
+            </div>
+            <span class="name">More coming soon</span>
+            <span class="what"><span class="hl">packing the next box<span class="dots"><b>.</b><b>.</b><b>.</b></span></span></span>
+            <span class="soon-tape" aria-hidden="true"></span>
+            <Sticker kind="idesign" size={58} />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- services: parcels -->
+  <section id="services">
+    <div class="wrap">
+      <div class="shead" data-reveal="up">
+        <span class="kicker"><span class="hl">let’s unbox what I do</span></span><br />
+        <Chunky tag="h2" text="WHAT I MAKE" color="var(--pink)" />
+      </div>
+      <div class="parcels" data-stagger>
+        <div class="parcel" data-reveal="drop" style="--tape:var(--pink);--rest:rotate(-1.5deg)">
+          <svg class="item" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="42" r="28" fill="#ffe14d" stroke="#fff" stroke-width="7" paint-order="stroke"/><path d="M38 70h24v14H38z" fill="#2d2f92" stroke="#fff" stroke-width="6" paint-order="stroke"/><path d="M42 46l8 8 8-8" fill="none" stroke="#f0a540" stroke-width="4" stroke-linecap="round"/><path d="M14 18l8 6M86 18l-8 6M50 2v8" stroke="#2d2f92" stroke-width="5" stroke-linecap="round"/></svg>
+          <span class="lid" aria-hidden="true"></span>
+          <div class="face">
+            <div class="label"><small>No. 01</small><h3>Brand strategy</h3><p>Getting to know your brand first: who it’s for, what makes it different and how it should feel.</p></div>
+          </div>
+        </div>
+        <div class="parcel" data-reveal="drop" style="--tape:var(--sky);--rest:rotate(1deg)">
+          <svg class="item" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#fff" stroke-width="6" paint-order="stroke"><rect x="38" y="14" width="24" height="72" rx="6" fill="#4cb85c" transform="rotate(-28 50 82)"/><rect x="38" y="14" width="24" height="72" rx="6" fill="#5ec8f0" transform="rotate(-6 50 82)"/><rect x="38" y="14" width="24" height="72" rx="6" fill="#f26d7d" transform="rotate(18 50 82)"/></g><circle cx="50" cy="80" r="4" fill="#2d2f92"/></svg>
+          <span class="lid" aria-hidden="true"></span>
+          <div class="face">
+            <div class="label"><small>No. 02</small><h3>Identity &amp; branding</h3><p>A complete visual system of logo, colours, fonts and guidelines, so everything looks like you.</p></div>
+          </div>
+        </div>
+        <div class="parcel" data-reveal="drop" style="--tape:var(--green);--rest:rotate(-1deg)">
+          <svg class="item" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 76 40 60 92H40L24 40z" fill="#2d2f92" stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke"/><path d="M50 44v26" stroke="#ffe14d" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="40" r="6" fill="#ffe14d"/></svg>
+          <span class="lid" aria-hidden="true"></span>
+          <div class="face">
+            <div class="label"><small>No. 03</small><h3>Logo design</h3><p>Simple, memorable marks that work at every size, from a shop sign to a tiny sticker.</p></div>
+          </div>
+        </div>
+        <div class="parcel" data-reveal="drop" style="--tape:var(--orange);--rest:rotate(1.5deg)">
+          <svg class="item" viewBox="0 0 100 100" aria-hidden="true"><path d="M36 34v-6a14 14 0 0 1 28 0v6" fill="none" stroke="#2d2f92" stroke-width="5"/><path d="M20 32h60l-6 60H26z" fill="#f26d7d" stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke"/><path d="M38 56l8 8 16-16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="lid" aria-hidden="true"></span>
+          <div class="face">
+            <div class="label"><small>No. 04</small><h3>Packaging design</h3><p>Boxes, cups, labels and bags that stand out on the shelf and feel even better in your hands.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    // Selected work: the box opens as you scroll it into view.
+    const box = document.querySelector<HTMLElement>('[data-openbox]');
+    if (box) {
+      const inside = box.querySelector<HTMLElement>('.inside')!;
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const small = matchMedia('(max-width: 700px)');
+      const clamp = (v: number) => Math.max(0, Math.min(1, v));
+      let ticking = false, maxP = 0;
+      const size = () => {
+        box.style.setProperty('--hw', inside.offsetWidth / 2 - 9 + 'px');
+        box.style.setProperty('--hh', inside.offsetHeight / 2 - 9 + 'px');
+      };
+      const update = () => {
+        ticking = false;
+        const r = box.getBoundingClientRect(), vh = innerHeight;
+        // one-way: once opened, the box stays open (no closing again on scroll up)
+        const p = still ? 1 : (maxP = Math.max(maxP, clamp((vh * 0.5 - r.top) / (vh * 0.5))));
+        box.style.setProperty('--p', p.toFixed(3));
+        box.style.setProperty('--pl', clamp(p * 1.7).toFixed(3));
+        box.style.setProperty('--pt', clamp((p - 0.3) * 1.6).toFixed(3));
+        if (small.matches ? r.top < vh * 0.8 : p > 0.55) box.classList.add('opened');
+      };
+      const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+      size(); box.classList.add('live'); update();
+      addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('resize', () => { size(); onScroll(); });
+      new ResizeObserver(size).observe(inside);
+    }
+  </script>
 </Base>
