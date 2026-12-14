@@ -50,7 +50,7 @@ h1,h2,h3{margin:0}
 .logo-ticker .sep{color:var(--hl);font-size:1.1rem}
 /* label tab hanging under the logo banner */
 .brands-tab{display:flex;justify-content:center;margin-top:-1px;position:relative;z-index:2}
-.brands-tab span{background:var(--indigo);color:var(--hl);font:700 1.5rem/1 var(--hand);padding:6px 26px 12px;border-radius:0 0 16px 16px;box-shadow:0 6px 0 rgba(31,33,112,.15)}
+.brands-tab span{background:var(--indigo);color:var(--hl);font:700 1rem/1 var(--sans);letter-spacing:.01em;padding:8px 24px 13px;border-radius:0 0 16px 16px;box-shadow:0 6px 0 rgba(31,33,112,.15)}
 /* tool names show instantly on hover / focus */
 .tools span::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 10px);translate:-50% 4px;white-space:nowrap;background:var(--ink);color:#fff;font:700 .78rem/1 var(--sans);letter-spacing:.02em;padding:7px 10px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .08s,translate .08s}
 .tools span::before{content:"";position:absolute;left:50%;bottom:calc(100% + 4px);margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--ink);opacity:0;transition:opacity .08s}
